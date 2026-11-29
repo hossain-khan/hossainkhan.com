@@ -27,10 +27,9 @@ This installs Lighthouse CI and related devDependencies. Only needed for perform
 ### HTML Validation (CI-enforced)
 ```bash
 npm install -g html-validate@8.21.0
-html-validate index.html
+html-validate index.html testimonials.html
 ```
-- CI validates `index.html` (primary file)
-- The CI workflow also references `_template.html` but it doesn't exist in root
+- CI validates `index.html` and `testimonials.html`
 - Exit code 0 means success (no output on success)
 - Configuration: `.htmlvalidate.json`
 
@@ -97,7 +96,7 @@ Requires local server running on port 8080.
 ### 1. Validate Workflow (`validator.yml`)
 Runs on: `push` and `pull_request` to `main`
 - Installs `html-validate@8.21.0` and `csstree-validator@3.0.0`
-- Validates HTML: `index.html` (CI also references `_template.html` but it doesn't exist)
+- Validates HTML: `index.html` and `testimonials.html`
 - Validates CSS: `assets/css/`
 
 ### 2. Lighthouse CI Workflow (`lighthouse-ci.yml`)
@@ -116,10 +115,6 @@ Runs on: `push` (any branch)
 ## Key Development Rules
 
 1. **Always validate HTML/CSS before committing:**
-   ```bash
-   html-validate index.html && csstree-validator assets/css/
-   ```
-   For comprehensive validation, also check `testimonials.html`:
    ```bash
    html-validate index.html testimonials.html && csstree-validator assets/css/
    ```
@@ -151,7 +146,7 @@ Add a new `.artifact-card` inside `<section class="vibe-coded-artifacts section"
 - Use a FontAwesome icon (`<i class="fas fa-..."></i>`) or a `30x30` icon `<img>` in `.artifact-thumbnail`.
 - Keep `.artifact-description` concise (1–2 sentences).
 - Include 2–4 `<span class="tech-tag">` badges in `.artifact-tech`.
-- Add one or more `<a ... target="_blank" class="artifact-link">` links (e.g., live site, GitHub, API docs, or Google Play using `fa-brands fa-google-play`).
+- Add one or more `<a ... target="_blank" rel="noopener noreferrer" class="artifact-link">` links (e.g., live site, GitHub, API docs, or Google Play using `fa-brands fa-google-play`).
 
 ```html
 <!-- Project Card N: Project Name -->
@@ -167,7 +162,7 @@ Add a new `.artifact-card` inside `<section class="vibe-coded-artifacts section"
             <span class="tech-tag">Tech 2</span>
             <span class="tech-tag">Tech 3</span>
         </div>
-        <a href="https://example.com" target="_blank" class="artifact-link">
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="artifact-link">
             <i class="fas fa-external-link-alt"></i> Learn More
         </a>
     </div>

@@ -63,7 +63,7 @@ jobs:
           html-validate --version
       
       - name: Validate HTML Files
-        run: html-validate index.html _template.html
+        run: html-validate index.html testimonials.html
 
       # https://www.npmjs.com/package/csstree-validator
       - name: Install CSS Validator (with retry)
