@@ -640,6 +640,48 @@
       "type": "application"
     },
     {
+      "name": "Workbook: E-Ink & Print PDF",
+      "description": "100% offline Android utility for e-ink tablets and large screens that generates custom K–3 vector PDF practice workbooks for handwriting, math, draw & write stories, shapes, and telling time. Built with AI-assisted development.",
+      "url": "https://liquidlabs.ca/android/workbook/",
+      "startDate": "2026",
+      "keywords": [
+        "Android",
+        "Jetpack Compose",
+        "Circuit",
+        "Metro DI",
+        "E-Ink",
+        "PDF Generation"
+      ],
+      "highlights": [
+        "Available on Google Play Store",
+        "E-ink-first high-contrast UI with zero animations and two-pane tablet workspace",
+        "100% offline and private with zero internet permissions",
+        "Built with AI-assisted development (Vibe Coded)"
+      ],
+      "type": "application"
+    },
+    {
+      "name": "FamilyFlow — Family Expense Tracker Template",
+      "description": "Privacy-first personal and family expense tracker template with interactive D3 Sankey cash-flow diagrams, pluggable CSV/PDF/OCR statement processors, rule-based auto-categorization, and optional Cloudflare D1 sync. Built with AI-assisted development.",
+      "url": "https://family-expense-demo.gohk.xyz",
+      "startDate": "2026",
+      "keywords": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "D3 Sankey",
+        "Cloudflare Workers"
+      ],
+      "highlights": [
+        "Open-source template designed for 5-minute household customization via AI coding agents",
+        "Interactive D3 Sankey cash-flow diagram and expense forecasting",
+        "Local-first with optional Cloudflare Workers + D1 SQL sync",
+        "Built with AI-assisted development (Vibe Coded)"
+      ],
+      "type": "application"
+    },
+    {
       "name": "Snippet — Code Notebook & AI",
       "description": "Personal code notebook for Android and official showcase for compose-highlight with offline-first storage, syntax theme gallery, and AI code assistance. Built with AI-assisted development.",
       "url": "https://liquidlabs.ca/android/snippet/index.html",

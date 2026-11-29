@@ -10,6 +10,7 @@
 
 ## Key Projects
 
+- [Workbook: E-Ink & Print PDF](https://play.google.com/store/apps/details?id=dev.hossain.workbook): 100% offline Android utility for e-ink tablets and large screens generating K–3 vector PDF practice workbooks
 - [CodeMateX](https://play.google.com/store/apps/details?id=dev.hossain.codematex&pcampaignid=web_share): On-device AI coding tutor app for Android using LiteRT-LM and Gemma models
 - [Snippet](https://play.google.com/store/apps/details?id=dev.hossain.codesnippet&pcampaignid=web_share): Personal code notebook and compose-highlight showcase for Android
 - [Kids Math Pup Tutor](https://play.google.com/store/apps/details?id=dev.hossain.mathtutor&pcampaignid=web_share): Android app for kids math learning
@@ -24,6 +25,7 @@
 
 ## Vibe Coded Projects
 
+- [FamilyFlow](https://family-expense-demo.gohk.xyz): Privacy-first family expense tracker template with D3 Sankey cash-flow diagrams, pluggable bank statement processors, and AI-agent customization
 - [Edge Code Playground](https://code-playground.gohk.xyz/docs): Serverless multi-language code execution gateway on Cloudflare Workers (Rust, Kotlin, Go, Python, TypeScript)
 - [Syntax Highlighting Service](https://github.com/hossain-khan/shiki-token-service): Lightweight Shiki token service bringing syntax highlighting to Android (Compose) and iOS (Swift)
 - [Camp Mate](https://camping.gohk.xyz/): Collaborative camping trip planner with checklists, food planning, and real-time sync
