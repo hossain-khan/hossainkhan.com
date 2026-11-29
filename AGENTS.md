@@ -1,4 +1,4 @@
-# Copilot Instructions for hossainkhan.com
+# Agent Instructions for hossainkhan.com
 
 ## Project Overview
 This is a **static portfolio website** for Hossain Khan, hosted on GitHub Pages at [hossainkhan.com](https://hossainkhan.com/). It is a Bootstrap-based theme showcasing engineering portfolio, projects, and testimonials. No server-side build is required - the site is served directly as static HTML/CSS/JS.
@@ -84,6 +84,8 @@ Requires local server running on port 8080.
 ├── lighthouserc.json       # Lighthouse CI config
 ├── performance-budget.json # Performance thresholds
 ├── resume.json             # JSON Resume data
+├── llms.txt                # LLM discovery summary of site & key projects
+├── AGENTS.md               # Coding agent instructions
 ├── CNAME                   # GitHub Pages custom domain
 └── package.json            # npm scripts and devDependencies
 ```
@@ -127,6 +129,8 @@ Runs on: `push` (any branch)
    - `testimonials.html` - Testimonials section
    - `assets/css/styles.css` - Custom styles
    - `assets/js/main.js` - Custom JavaScript
+   - `resume.json` - JSON Resume career & project data
+   - `llms.txt` - LLM discovery index of pages & key projects
 
 3. **Do not modify `archive/` directory** - Contains historical snapshots and third-party plugin sources
 
@@ -136,16 +140,68 @@ Runs on: `push` (any branch)
 
 ---
 
+## Adding a Vibe Coded Project
+
+When adding a new project to the **Vibe Coded Artifacts** section, update up to three files:
+
+### 1. `index.html` (Required)
+Add a new `.artifact-card` inside `<section class="vibe-coded-artifacts section" id="vibe-artifacts">` → `<div class="artifacts-container">`, **immediately before** the `<!-- Placeholder for future projects (always keep as last item) -->` card.
+
+- Increment the comment number (`<!-- Project Card N: Project Name -->`).
+- Use a FontAwesome icon (`<i class="fas fa-..."></i>`) or a `30x30` icon `<img>` in `.artifact-thumbnail`.
+- Keep `.artifact-description` concise (1–2 sentences).
+- Include 2–4 `<span class="tech-tag">` badges in `.artifact-tech`.
+- Add one or more `<a ... target="_blank" class="artifact-link">` links (e.g., live site, GitHub, API docs, or Google Play using `fa-brands fa-google-play`).
+
+```html
+<!-- Project Card N: Project Name -->
+<div class="artifact-card">
+    <div class="artifact-thumbnail">
+        <i class="fas fa-laptop-code"></i>
+    </div>
+    <div class="artifact-info">
+        <h4 class="artifact-title">Project Name</h4>
+        <p class="artifact-description">Concise 1–2 sentence description of the project.</p>
+        <div class="artifact-tech">
+            <span class="tech-tag">Tech 1</span>
+            <span class="tech-tag">Tech 2</span>
+            <span class="tech-tag">Tech 3</span>
+        </div>
+        <a href="https://example.com" target="_blank" class="artifact-link">
+            <i class="fas fa-external-link-alt"></i> Learn More
+        </a>
+    </div>
+</div>
+```
+
+### 2. `resume.json` (Recommended for major/published projects)
+Add an entry to the `projects` array following the JSON Resume schema:
+- Include `name`, `description` (ending with `"Built with AI-assisted development."`), `url`, `startDate`, `keywords`, `highlights` (including `"Built with AI-assisted development (Vibe Coded)"`), and `type` (e.g., `"application"`).
+- Verify valid JSON syntax before committing (`python3 -m json.tool resume.json > /dev/null`).
+
+### 3. `llms.txt` (Recommended for flagship/published apps)
+Add a single markdown bullet under `## Key Projects`, `## Vibe Coded Projects`, or `## Open Source`:
+```markdown
+- [Project Name](https://example.com): Short one-line summary
+```
+
+### 4. Validate Before Committing
+```bash
+html-validate index.html && csstree-validator assets/css/
+```
+
+---
+
 ## Common Issues & Solutions
 
 ### HTML Validation Fails
 - Check for unclosed tags, invalid attributes
 - Ensure proper `alt` attributes on images
 - Use semantic HTML elements
+- `.htmlvalidate.json` disables `prefer-native-element` (`"prefer-native-element": "off"`)
 
 ### CSS Validation Fails
-- Check for vendor prefixes not recognized
-- Configuration allows `prefer-native-element: off`
+- Check for vendor prefixes or modern properties not recognized by `csstree-validator`
 
 ### Performance Budget Exceeded
 - Large images are the main cause (see `PERFORMANCE.md`)

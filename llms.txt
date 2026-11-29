@@ -10,7 +10,10 @@
 
 ## Key Projects
 
+- [CodeMateX](https://play.google.com/store/apps/details?id=dev.hossain.codematex&pcampaignid=web_share): On-device AI coding tutor app for Android using LiteRT-LM and Gemma models
+- [Snippet](https://play.google.com/store/apps/details?id=dev.hossain.codesnippet&pcampaignid=web_share): Personal code notebook and compose-highlight showcase for Android
 - [Kids Math Pup Tutor](https://play.google.com/store/apps/details?id=dev.hossain.mathtutor&pcampaignid=web_share): Android app for kids math learning
+- [Android Device Catalog](https://play.google.com/store/apps/details?id=dev.hossain.devicecatalog&pcampaignid=web_share): Comprehensive Android device specifications catalog (Web & Android app)
 - [TRMNL Android Buddy](https://github.com/hossain-khan/trmnl-android-buddy): Android companion app for TRMNL e-ink displays
 - [Android TRMNL Display Mirror](https://github.com/usetrmnl/trmnl-android): Display TRMNL content on Android devices
 - [Weather Alert](https://github.com/hossain-khan/android-weather-alert): Android weather alert application
@@ -18,8 +21,17 @@
 - [Android Keep Alive](https://github.com/hossain-khan/android-keep-alive): Experimental Android app for device keep-alive functionality
 - [GitHub PR Stats](https://github.com/hossain-khan/github-stats): Kotlin-based tool to analyze GitHub pull request statistics
 - [KGeoTimeline](https://github.com/hossain-khan/kgeo-timeline): Kotlin library for geographic timeline data
-- [CodeMateX](https://play.google.com/store/apps/details?id=dev.hossain.codematex&pcampaignid=web_share): On-device AI coding tutor app for Android using LiteRT-LM and Gemma models
-- [Snippet](https://play.google.com/store/apps/details?id=dev.hossain.codesnippet&pcampaignid=web_share): Personal code notebook and compose-highlight showcase for Android
+
+## Vibe Coded Projects
+
+- [Edge Code Playground](https://code-playground.gohk.xyz/docs): Serverless multi-language code execution gateway on Cloudflare Workers (Rust, Kotlin, Go, Python, TypeScript)
+- [Syntax Highlighting Service](https://github.com/hossain-khan/shiki-token-service): Lightweight Shiki token service bringing syntax highlighting to Android (Compose) and iOS (Swift)
+- [Camp Mate](https://camping.gohk.xyz/): Collaborative camping trip planner with checklists, food planning, and real-time sync
+- [Canadian Mortgage Accelerator](https://mortgage.gohk.xyz/): Interactive mortgage payoff and amortization calculator for Canadian homeowners
+- [Social Sync](https://github.com/hossain-khan/social-sync): Cross-platform social media syndication tool
+- [Image Insights API](https://github.com/hossain-khan/image-insights-api): API service for image analysis and metadata extraction
+- [TRMNL Badges](https://hossain-khan.github.io/trmnl-badges/): Dynamic edge-generated SVG statistics badges for TRMNL recipes
+- [TRMNL Plugins](https://github.com/hossain-khan?tab=repositories&q=trmnl): Collection of TRMNL e-ink display plugins (Next Pickup, Elements, Google Photos, Max Payne Quotes, Kung Fu Panda Quotes)
 
 ## Open Source
 
@@ -32,6 +44,7 @@
 
 ## Profiles
 
+- [Blog (hossain.dev)](https://hossain.dev)
 - [GitHub](https://github.com/hossain-khan)
 - [LinkedIn](https://linkedin.com/in/hossain)
 - [Bluesky](https://bsky.app/profile/hossain.dev)
