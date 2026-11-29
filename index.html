@@ -182,8 +182,8 @@
                         <div class="content">
                             <p>I’m Hossain Khan, a Senior Software Engineer with over 15 years of experience, passionate
                                 about crafting intuitive interfaces that connect people through technology. Currently,
-                                I’m at Slack, enhancing the Android app with a focus on Slack’s platform improvements
-                                like BlockKit, Workflows, Slack Apps, and more. My career began as a web developer and
+                                I’m at Slack on the Ecosystem team, building the Android app’s platform features
+                                like Block Kit, AI agents, Slack Apps, and more. My career began as a web developer and
                                 has since evolved into mobile technologies, where I thrive on tackling challenging
                                 projects.</p>
 
@@ -1164,40 +1164,32 @@
                                                                        width="38" height="38">Slack Technologies, Inc.</a></span>
                                     <span class="year">(2021 - Present)</span></h3>
                                 <p>
-                                    Joined Slack's Platform Team to help make working life simpler, more pleasant, and more productive for millions of users worldwide. 
-                                    Led multiple high-impact initiatives spanning infrastructure tooling, architectural modernization, and feature delivery while maintaining 
-                                    a strong focus on code quality and developer experience.
+                                    Joined Slack's Platform Team in 2021 and now work on the Ecosystem team, building the Android side of the
+                                    <a href="https://api.slack.com/" target="_blank" rel="noopener noreferrer" class="dimmed-link">Slack Platform</a>, which serves over 1 million
+                                    developers and 750,000+ apps used daily by millions. My focus is Block Kit and AI agents, along with the
+                                    developer tooling and documentation that help the wider Android org move faster.
                                 </p>
-                                <p>
-                                    Working with the <a href="https://api.slack.com/" target="_blank" rel="noopener noreferrer" class="dimmed-link">Slack Platform Team</a> serving over 1 million 
-                                    developers and 750,000+ apps used daily by millions. Drove cross-pillar collaboration and established org-wide standards through 
-                                    documentation initiatives, developer tooling, and technical leadership in Block Kit modernization efforts.
-                                </p>
-                                <h6>Key responsibilities include:</h6>
-                                <ul>
-
-                                    <li>Developing user-centric and intuitive app interfaces using Slack’s UI framework,
-                                        Block Kit.
-                                    </li>
-                                    <li>Creating workflows and automations that streamline work processes and improve
-                                        productivity using Slack’s Workflow Builder and App Home.
-                                    </li>
-                                    <li>Leveraging Slack’s developer tools and APIs to connect with various apps and
-                                        services, such as Google Calendar, Salesforce, Zoom, and more.
-                                    </li>
-                                    <li>Testing, debugging, and deploying API updates for new Block Kit blocks and block
-                                        elements.
-                                    </li>
-                                    <li>Collaborating with other developers and stakeholders using Slack’s channels,
-                                        threads, actions, and shortcuts.
-                                    </li>
-                                </ul>
                                 <h6>Key Accomplishments</h6>
                                 <ul>
                                     <li>
-                                        <b>Block Kit Playground:</b> Built comprehensive testing and visualization tool for all BlockKit components, 
-                                        benefiting entire organization across all pillars and accelerating modernization efforts through rapid 
-                                        prototyping and debugging capabilities.
+                                        <b>Block Kit Modernization:</b> Led the multi-quarter move of Block Kit rendering from Android Views to Jetpack
+                                        Compose. Phase 1 now renders in Compose for 100% of customers, tracked with an adoption dashboard and
+                                        parity checks.
+                                    </li>
+                                    <li>
+                                        <b>MCP App Block:</b> Shipped the MCP App block on Android end to end. Fixed a ProGuard issue that would have
+                                        broken release builds, and moved the JavaScript bridge to <code>addWebMessageListener</code> with nonce and
+                                        origin checks so it is secure by default.
+                                    </li>
+                                    <li>
+                                        <b>AI Agents and Data Blocks:</b> Shipped Android support for Thinking Steps (100% rollout in January 2026), the
+                                        Data Visualization block (GA on Android and iOS), and Data Table action elements, and brought third-party
+                                        agents in channels and DMs to parity with iOS and desktop.
+                                    </li>
+                                    <li>
+                                        <b>Block Kit Playground:</b> Built a test bed that shows every Block Kit block and element with its source JSON,
+                                        variations, and live controls, and wrote four contributor guides for adding blocks. Five or more teams have
+                                        used or extended it, it caught two bugs before they reached customers, and AI coding agents now follow the guides.
                                     </li>
                                     <li>
                                         <b>Android Docsite Initiative:</b> Led org-wide documentation portal launch with automated PR approval 
@@ -1205,9 +1197,9 @@
                                         a centralized knowledge base with seamless contribution process.
                                     </li>
                                     <li>
-                                        <b>Block Kit Modernization Leadership:</b> Spearheaded multi-quarter initiative to modernize UI toolkit 
-                                        architecture, transitioning from Android Views to Jetpack Compose. Exceeded Q4 goals and drove 
-                                        architectural improvements impacting developer productivity organization-wide.
+                                        <b>Moshi JSON Fix:</b> Ended a JSON serialization bug that had been in the app since 2022, using a custom
+                                        adapter, data migrations, and a lint check, building on my upstream Moshi contributions. Stored message JSON
+                                        is now 7.2% smaller.
                                     </li>
                                     <li>
                                         <b>Code Health Champion:</b> Ranked #1 on Q3 2024 leaderboard for improving Android org health score 
@@ -1223,13 +1215,9 @@
                                         contributor), created AI-assisted migration guide, and provided cross-pillar support for complex implementation challenges.
                                     </li>
                                     <li>
-                                        <b>Platform 2.0 Link Triggers & Shortcuts:</b> Developed link trigger and shortcut implementation 
-                                        allowing customers to easily share and run 2.0 workflows from anywhere like channel, bookmarks, and canvas.
-                                    </li>
-                                    <li>
-                                        <b>File Input Block:</b> Delivered highly requested file input block feature for Block Kit, 
-                                        enabling users to use files as input in Block Kit forms and significantly enhancing form-building 
-                                        capabilities for third-party developers.
+                                        <b>Platform 2.0 Link Triggers and File Input Block:</b> Built link triggers and shortcuts so customers can
+                                        share and run 2.0 workflows from channels, bookmarks, and canvases, and delivered the highly requested file
+                                        input block for Block Kit forms.
                                     </li>
                                     <li>
                                         <b>Team Collaboration & Knowledge Sharing:</b> Organized recurring team mob programming sessions 
