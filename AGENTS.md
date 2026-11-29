@@ -180,7 +180,7 @@ Add an entry to the `projects` array following the JSON Resume schema:
 - Verify valid JSON syntax before committing (`python3 -m json.tool resume.json > /dev/null`).
 
 ### 3. `llms.txt` (Recommended for flagship/published apps)
-Add a single markdown bullet under `## Key Projects` (or `## Open Source` for libraries):
+Add a single markdown bullet under `## Key Projects`, `## Vibe Coded Projects`, or `## Open Source`:
 ```markdown
 - [Project Name](https://example.com): Short one-line summary
 ```
