@@ -12,6 +12,14 @@
   color-scheme: light dark;
 }
 
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
 .skip-link:focus-visible {
   position: fixed;
   top: 0.75rem;
@@ -28,9 +36,14 @@
 }
 
 html {
-  scroll-behavior: smooth;
   /* Add scroll padding to account for sticky navbar */
   scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -118,10 +131,11 @@ body[data-theme="dark"] .navbar-toggler-icon {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 0%;
+  width: 100%;
   height: 3px;
   background: linear-gradient(90deg, #3AAA64, #54ba4e);
-  transition: width 0.3s ease;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
   z-index: 1001;
 }
 
