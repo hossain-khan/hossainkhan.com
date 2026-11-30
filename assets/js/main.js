@@ -10,35 +10,59 @@ var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
 
 // Back to top button functionality
 window.addEventListener('DOMContentLoaded', function() {
-    // Keep root color-scheme synced with the manual dark mode toggle
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+    // Keep <meta name="color-scheme"> and root color-scheme synced with the manual dark mode toggle
     const darkSwitch = document.getElementById('darkSwitch');
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
     if (darkSwitch) {
         darkSwitch.addEventListener('change', function () {
-            document.documentElement.style.colorScheme = darkSwitch.checked ? 'dark' : 'light';
+            const scheme = darkSwitch.checked ? 'dark' : 'light';
+            document.documentElement.style.colorScheme = scheme;
+            if (colorSchemeMeta) {
+                colorSchemeMeta.content = scheme;
+            }
         });
     }
 
     const backToTopBtn = document.getElementById('back-to-top');
     const progressBar = document.getElementById('reading-progress');
-    
-    // Show/hide back to top button and update progress bar
+    let usesScrollTimeline = false;
+
+    // Prefer native compositor-driven ScrollTimeline when supported and motion is not reduced
+    if (progressBar && !prefersReducedMotion && 'ScrollTimeline' in window) {
+        progressBar.animate(
+            [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+            {
+                timeline: new ScrollTimeline({
+                    source: document.scrollingElement,
+                    axis: 'block'
+                }),
+                fill: 'both'
+            }
+        );
+        usesScrollTimeline = true;
+    }
+
+    // Show/hide back to top button and (fallback) update reading progress bar on compositor transform
     window.addEventListener('scroll', function() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrollPercent = (scrollTop / docHeight) * 100;
-        
-        // Update progress bar
-        if (progressBar) {
-            progressBar.style.width = scrollPercent + '%';
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+
+        if (progressBar && !usesScrollTimeline && !prefersReducedMotion) {
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+            progressBar.style.transform = 'scaleX(' + progress + ')';
         }
-        
-        // Back to top button
-        if (scrollTop > 300) {
-            backToTopBtn.classList.add('show');
-        } else {
-            backToTopBtn.classList.remove('show');
+
+        if (backToTopBtn) {
+            if (scrollTop > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
         }
-    });
+    }, { passive: true });
     
     // Back to top button click handler
     if (backToTopBtn) {
@@ -46,7 +70,7 @@ window.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             window.scrollTo({
                 top: 0,
-                behavior: 'smooth'
+                behavior: scrollBehavior
             });
         });
     }
@@ -82,7 +106,7 @@ window.addEventListener('DOMContentLoaded', function() {
                 
                 window.scrollTo({
                     top: targetPosition,
-                    behavior: 'smooth'
+                    behavior: scrollBehavior
                 });
             }
         });
@@ -102,22 +126,24 @@ window.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Add loading animations for project cards
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
+    // Add loading animations for project cards only when motion is not reduced
+    if (!prefersReducedMotion) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.item.featured').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
         });
-    }, { threshold: 0.1 });
-    
-    document.querySelectorAll('.item.featured').forEach(item => {
-        item.style.opacity = '0';
-        item.style.transform = 'translateY(30px)';
-        item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(item);
-    });
+    }
     
     // Horizontal scroll controls for Projects Banner Strip
     const strip = document.getElementById('projectsBannerStrip');
@@ -138,11 +164,11 @@ window.addEventListener('DOMContentLoaded', function() {
         };
 
         scrollLeftBtn.addEventListener('click', function() {
-            strip.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+            strip.scrollBy({ left: -getScrollStep(), behavior: scrollBehavior });
         });
 
         scrollRightBtn.addEventListener('click', function() {
-            strip.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+            strip.scrollBy({ left: getScrollStep(), behavior: scrollBehavior });
         });
 
         strip.addEventListener('scroll', updateNavButtons, { passive: true });

@@ -108,9 +108,13 @@
 <body>
     <script>
         (function () {
-            var saved = localStorage.getItem('darkSwitch');
+            var saved = null;
+            try { saved = localStorage.getItem('darkSwitch'); } catch (e) {}
             var isDark = saved ? saved === 'dark' : true;
-            document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+            var scheme = isDark ? 'dark' : 'light';
+            var meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.content = scheme;
+            document.documentElement.style.colorScheme = scheme;
             if (isDark) document.body.setAttribute('data-theme', 'dark');
         })();
     </script>
