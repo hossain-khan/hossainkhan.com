@@ -4,7 +4,7 @@
       "url": ["http://localhost:8080/"],
       "numberOfRuns": 3,
       "settings": {
-        "chromeFlags": ["--headless"],
+        "chromeFlags": ["--headless=new", "--no-sandbox"],
         "onlyCategories": ["performance"],
         "throttlingMethod": "simulate"
       }

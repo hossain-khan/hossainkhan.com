@@ -46,9 +46,8 @@ jobs:
         if: always()
         with:
           name: lighthouse-results
-          path: |
-            .lighthouseci/
-            lighthouse-*.json
+          include-hidden-files: true
+          path: .lighthouseci/
 
   performance-budget-check:
     runs-on: ubuntu-latest
@@ -71,7 +70,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: lighthouse-results
-          path: ./
+          path: ./.lighthouseci
 
       - name: Debug - List downloaded files
         run: |
@@ -91,83 +90,68 @@ jobs:
           const fs = require('fs');
           const path = require('path');
           
-          // Find lighthouse result files using built-in fs module
+          // Read fresh Lighthouse CI results from .lighthouseci/ (never the committed lighthouse-baseline.json)
+          const lhciDir = './.lighthouseci';
           let lighthouseFiles = [];
-          try {
-            // Check current directory first
-            const currentDirFiles = fs.readdirSync('./').filter(f => f.startsWith('lighthouse-') && f.endsWith('.json'));
-            lighthouseFiles = currentDirFiles.map(f => path.join('./', f));
-          } catch (e) {
-            console.log('No lighthouse files in current directory');
-          }
-          
-          // Fallback to .lighthouseci directory
-          if (lighthouseFiles.length === 0) {
-            try {
-              const lhciDir = './.lighthouseci';
-              if (fs.existsSync(lhciDir)) {
-                const lhciFiles = fs.readdirSync(lhciDir).filter(f => f.endsWith('.json'));
-                lighthouseFiles = lhciFiles.map(f => path.join(lhciDir, f));
-              }
-            } catch (e) {
-              console.log('No lighthouse files in .lighthouseci directory');
-            }
+          if (fs.existsSync(lhciDir)) {
+            lighthouseFiles = fs.readdirSync(lhciDir)
+              .filter(f => f.startsWith('lhr-') && f.endsWith('.json'))
+              .sort()
+              .map(f => path.join(lhciDir, f));
           }
           
           if (lighthouseFiles.length === 0) {
-            console.log('❌ No lighthouse result files found');
+            console.log('❌ No fresh Lighthouse CI result files found in .lighthouseci/');
             process.exit(1);
           }
           
-          console.log('📊 Found lighthouse files:', lighthouseFiles);
+          console.log('📊 Found fresh lighthouse files:', lighthouseFiles);
           
           const budget = JSON.parse(fs.readFileSync('./performance-budget.json', 'utf8'));
-          const results = JSON.parse(fs.readFileSync(lighthouseFiles[0], 'utf8'));
+          const results = JSON.parse(fs.readFileSync(lighthouseFiles[lighthouseFiles.length - 1], 'utf8'));
           
           console.log('🎯 Checking performance against baseline budget...');
-          console.log('🔍 Results structure keys:', Object.keys(results));
           
-          // Handle different possible JSON structures
-          let lhr = results.lhr || results;
-          if (!lhr.categories) {
+          const lhr = results.lhr || results;
+          if (!lhr.categories || !lhr.categories.performance) {
             console.log('⚠️ Unexpected results structure, available keys:', Object.keys(lhr));
-            console.log('📋 First few characters of file:', JSON.stringify(results).substring(0, 200));
             process.exit(1);
           }
           
-          const score = lhr.categories.performance.score * 100;
-          const fcp = lhr.audits['first-contentful-paint'].numericValue;
-          const lcp = lhr.audits['largest-contentful-paint'].numericValue;
-          const cls = lhr.audits['cumulative-layout-shift'].numericValue;
-          const tbt = lhr.audits['total-blocking-time'].numericValue;
-          const si = lhr.audits['speed-index'].numericValue;
+          const rawScore = lhr.categories.performance.score;
+          const score = rawScore !== null ? rawScore * 100 : null;
+          const fcp = lhr.audits['first-contentful-paint']?.numericValue ?? null;
+          const lcp = lhr.audits['largest-contentful-paint']?.numericValue ?? null;
+          const cls = lhr.audits['cumulative-layout-shift']?.numericValue ?? null;
+          const tbt = lhr.audits['total-blocking-time']?.numericValue ?? null;
+          const si = lhr.audits['speed-index']?.numericValue ?? null;
           
           console.log('📈 Current Performance:');
-          console.log('- Performance Score: ' + Math.round(score) + '/100');
-          console.log('- First Contentful Paint: ' + Math.round(fcp) + 'ms');
-          console.log('- Largest Contentful Paint: ' + Math.round(lcp) + 'ms');
-          console.log('- Cumulative Layout Shift: ' + cls.toFixed(3));
-          console.log('- Total Blocking Time: ' + Math.round(tbt) + 'ms');
-          console.log('- Speed Index: ' + Math.round(si) + 'ms');
+          console.log('- Performance Score: ' + (score !== null ? Math.round(score) + '/100' : 'N/A'));
+          console.log('- First Contentful Paint: ' + (fcp !== null ? Math.round(fcp) + 'ms' : 'N/A'));
+          console.log('- Largest Contentful Paint: ' + (lcp !== null ? Math.round(lcp) + 'ms' : 'N/A'));
+          console.log('- Cumulative Layout Shift: ' + (cls !== null ? cls.toFixed(3) : 'N/A'));
+          console.log('- Total Blocking Time: ' + (tbt !== null ? Math.round(tbt) + 'ms' : 'N/A'));
+          console.log('- Speed Index: ' + (si !== null ? Math.round(si) + 'ms' : 'N/A'));
           
           // Check against baseline budget (loose thresholds during optimization)
           const baseline = budget.baseline;
           let passed = true;
           let issues = [];
           
-          if (score < baseline.performance_score * 100) {
+          if (score !== null && score < baseline.performance_score * 100) {
             issues.push('Performance score ' + Math.round(score) + ' below baseline ' + (baseline.performance_score * 100));
             passed = false;
           }
-          if (fcp > baseline.first_contentful_paint) {
+          if (fcp !== null && fcp > baseline.first_contentful_paint) {
             issues.push('FCP ' + Math.round(fcp) + 'ms above baseline ' + baseline.first_contentful_paint + 'ms');
             passed = false;
           }
-          if (lcp > baseline.largest_contentful_paint) {
+          if (lcp !== null && lcp > baseline.largest_contentful_paint) {
             issues.push('LCP ' + Math.round(lcp) + 'ms above baseline ' + baseline.largest_contentful_paint + 'ms');
             passed = false;
           }
-          if (cls > baseline.cumulative_layout_shift) {
+          if (cls !== null && cls > baseline.cumulative_layout_shift) {
             issues.push('CLS ' + cls.toFixed(3) + ' above baseline ' + baseline.cumulative_layout_shift);
             passed = false;
           }
@@ -189,42 +173,43 @@ jobs:
           script: |
             const fs = require('fs');
             
-            // Find the lighthouse JSON file
-            const lighthouseFiles = fs.readdirSync('.').filter(f => f.startsWith('lighthouse-') && f.endsWith('.json'));
-            let lighthouseFile;
-            if (lighthouseFiles.length === 0) {
-              // Try in .lighthouseci directory
-              const lhciFiles = fs.existsSync('.lighthouseci') ? 
-                fs.readdirSync('.lighthouseci').filter(f => f.endsWith('.report.json')) : [];
-              if (lhciFiles.length === 0) {
-                console.log('❌ No Lighthouse results found for PR comment');
-                return;
-              }
-              lighthouseFile = '.lighthouseci/' + lhciFiles[0];
-            } else {
-              lighthouseFile = lighthouseFiles[0];
+            // Read fresh Lighthouse CI results from .lighthouseci/
+            const lhciFiles = fs.existsSync('.lighthouseci')
+              ? fs.readdirSync('.lighthouseci').filter(f => f.startsWith('lhr-') && f.endsWith('.json')).sort()
+              : [];
+            if (lhciFiles.length === 0) {
+              console.log('❌ No fresh Lighthouse results found in .lighthouseci/ for PR comment');
+              return;
             }
+            const lighthouseFile = '.lighthouseci/' + lhciFiles[lhciFiles.length - 1];
             
             const results = JSON.parse(fs.readFileSync(lighthouseFile, 'utf8'));
             const budget = JSON.parse(fs.readFileSync('./performance-budget.json', 'utf8'));
             
-            const score = Math.round(results.categories.performance.score * 100);
-            const fcp = (results.audits['first-contentful-paint'].numericValue / 1000).toFixed(1);
-            const lcp = (results.audits['largest-contentful-paint'].numericValue / 1000).toFixed(1);
-            const cls = results.audits['cumulative-layout-shift'].displayValue;
+            const rawScore = results.categories.performance.score;
+            const score = rawScore !== null ? Math.round(rawScore * 100) : null;
+            const fcpVal = results.audits['first-contentful-paint']?.numericValue;
+            const lcpVal = results.audits['largest-contentful-paint']?.numericValue;
+            const fcp = fcpVal != null ? (fcpVal / 1000).toFixed(1) : null;
+            const lcp = lcpVal != null ? (lcpVal / 1000).toFixed(1) : null;
+            const clsVal = results.audits['cumulative-layout-shift']?.numericValue;
+            const cls = results.audits['cumulative-layout-shift']?.displayValue ?? 'N/A';
+            
+            const scoreStatus = score === null ? '⚠️' : (score >= budget.monitoring.alerts.performance_score_threshold ? '✅' : '❌');
+            const fcpStatus = fcp === null ? '⚠️' : (parseFloat(fcp) <= parseFloat(budget.budget.firstContentfulPaint) ? '✅' : '❌');
+            const lcpStatus = lcp === null ? '⚠️' : (parseFloat(lcp) <= parseFloat(budget.budget.largestContentfulPaint) ? '✅' : '❌');
+            const clsStatus = clsVal == null ? '⚠️' : (clsVal <= parseFloat(budget.budget.cumulativeLayoutShift) ? '✅' : '❌');
             
             const comment = `## 🚀 Performance Report
             
             | Metric | Current | Budget | Status |
             |--------|---------|---------|---------|
-            | Performance Score | ${score}/100 | ${budget.monitoring.alerts.performance_score_threshold}/100 | ${score >= budget.monitoring.alerts.performance_score_threshold ? '✅' : '❌'} |
-            | First Contentful Paint | ${fcp}s | ${budget.budget.firstContentfulPaint} | ${parseFloat(fcp) <= parseFloat(budget.budget.firstContentfulPaint) ? '✅' : '❌'} |
-            | Largest Contentful Paint | ${lcp}s | ${budget.budget.largestContentfulPaint} | ${parseFloat(lcp) <= parseFloat(budget.budget.largestContentfulPaint) ? '✅' : '❌'} |
-            | Cumulative Layout Shift | ${cls} | ${budget.budget.cumulativeLayoutShift} | ✅ |
+            | Performance Score | ${score !== null ? score + '/100' : 'N/A'} | ${budget.monitoring.alerts.performance_score_threshold}/100 | ${scoreStatus} |
+            | First Contentful Paint | ${fcp !== null ? fcp + 's' : 'N/A'} | ${budget.budget.firstContentfulPaint} | ${fcpStatus} |
+            | Largest Contentful Paint | ${lcp !== null ? lcp + 's' : 'N/A'} | ${budget.budget.largestContentfulPaint} | ${lcpStatus} |
+            | Cumulative Layout Shift | ${cls} | ${budget.budget.cumulativeLayoutShift} | ${clsStatus} |
             
             📊 **Results File**: \`${lighthouseFile}\`
-            
-            View detailed results in the [Lighthouse CI dashboard](https://app.lighthouseci.com).
             `;
             
             github.rest.issues.createComment({
