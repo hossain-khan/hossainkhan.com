@@ -10,6 +10,14 @@ var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
 
 // Back to top button functionality
 window.addEventListener('DOMContentLoaded', function() {
+    // Keep root color-scheme synced with the manual dark mode toggle
+    const darkSwitch = document.getElementById('darkSwitch');
+    if (darkSwitch) {
+        darkSwitch.addEventListener('change', function () {
+            document.documentElement.style.colorScheme = darkSwitch.checked ? 'dark' : 'light';
+        });
+    }
+
     const backToTopBtn = document.getElementById('back-to-top');
     const progressBar = document.getElementById('reading-progress');
     

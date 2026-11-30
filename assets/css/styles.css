@@ -8,6 +8,10 @@
 */
 
 /* ======= Base Styles ======= */
+:root {
+  color-scheme: light dark;
+}
+
 html {
   scroll-behavior: smooth;
   /* Add scroll padding to account for sticky navbar */

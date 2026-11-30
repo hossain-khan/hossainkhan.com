@@ -14,6 +14,7 @@
     <meta name="google-site-verification" content="0MAnQ6XFeN-Hah3EtN9_R725LzS_MQz_2RRwGdjr3EI">
     <meta name="yandex-verification" content="ae39ae8136c501e6">
     <meta name="theme-color" content="#78909c">
+    <meta name="color-scheme" content="light dark">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -55,9 +56,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,300italic,400italic" rel="stylesheet"
-        type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- FontAwesome JS -->
     <script defer src="/assets/fontawesome/js/all.js"></script>
@@ -108,27 +107,24 @@
     }
     </script>
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-1394009-14"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'UA-1394009-14');
-
-    </script>
-
 </head>
 
 <body class="testimonials-page">
+    <script>
+        (function () {
+            var saved = localStorage.getItem('darkSwitch');
+            var isDark = saved ? saved === 'dark' : true;
+            document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+            if (isDark) document.body.setAttribute('data-theme', 'dark');
+        })();
+    </script>
     <!-- ******HEADER****** -->
     <header class="header">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col">
                     <img class="profile-image img-fluid float-start rounded-circle"
-                        src="/assets/images/profile_cartoon.png" alt="Hossain Khan - Portrait">
+                        src="/assets/images/profile_cartoon.png" alt="Hossain Khan - Portrait" width="200" height="200" fetchpriority="high">
                     <div class="profile-content">
                         <h1 class="name">Hossain Khan</h1>
                         <h2 class="desc">Software Engineer</h2>
@@ -513,12 +509,12 @@
     </footer><!--//footer-->
 
     <!-- Javascript -->
-    <script src="/assets/plugins/popper.min.js"></script>
-    <script src="/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/assets/plugins/vanilla-rss/dist/rss.global.min.js"></script>
-    <script src="/assets/plugins/dark-mode-switch/dark-mode-switch.min.js"></script>
+    <script defer src="/assets/plugins/popper.min.js"></script>
+    <script defer src="/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script defer src="/assets/plugins/vanilla-rss/dist/rss.global.min.js"></script>
+    <script defer src="/assets/plugins/dark-mode-switch/dark-mode-switch.min.js"></script>
     <!-- custom js - initializes RSS, GitHub Calendar, Skills and so on -->
-    <script src="/assets/js/main.js"></script>
+    <script defer src="/assets/js/main.js"></script>
     
     <script>
         function scrollToSection(section) {
