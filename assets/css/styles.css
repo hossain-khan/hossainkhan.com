@@ -12,6 +12,21 @@
   color-scheme: light dark;
 }
 
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background: #3AAA64;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 4px;
+  text-decoration: none;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 html {
   scroll-behavior: smooth;
   /* Add scroll padding to account for sticky navbar */
@@ -57,9 +72,10 @@ body {
   padding: 0.25rem 0.5rem !important;
 }
 
-.navbar-toggler:focus {
+.navbar-toggler:focus-visible {
   text-decoration: none;
-  outline: 0;
+  outline: 2px solid #3AAA64;
+  outline-offset: 2px;
   box-shadow: 0 0 0 0.25rem rgba(58, 170, 100, 0.25) !important;
 }
 
@@ -88,7 +104,8 @@ body[data-theme="dark"] .navbar-toggler {
   border-color: rgba(255, 255, 255, 0.3) !important;
 }
 
-body[data-theme="dark"] .navbar-toggler:focus {
+body[data-theme="dark"] .navbar-toggler:focus-visible {
+  outline-color: #53c47d;
   box-shadow: 0 0 0 0.25rem rgba(83, 196, 125, 0.25) !important;
 }
 
@@ -593,13 +610,28 @@ a.dotted-link:hover {
 }
 
 .skills .skillset .level-bar {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  display: block;
+  width: 100%;
   height: 15px;
+  border-radius: 0.25rem;
   background: #e8e8e8;
 }
 
-.skills .skillset .level-bar-inner {
-  height: 15px;
+.skills .skillset .level-bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.skills .skillset .level-bar::-webkit-progress-value {
   background: #66cb8c;
+  border-radius: 0.25rem;
+}
+
+.skills .skillset .level-bar::-moz-progress-bar {
+  background: #66cb8c;
+  border-radius: 0.25rem;
 }
 
 .skills .svg-inline--fa {

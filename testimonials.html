@@ -118,6 +118,8 @@
             if (isDark) document.body.setAttribute('data-theme', 'dark');
         })();
     </script>
+    <a href="#main-content" class="visually-hidden-focusable skip-link">Skip to main content</a>
+
     <!-- ******HEADER****** -->
     <header class="header">
         <div class="container">
@@ -165,7 +167,7 @@
 
     <div class="container sections-wrapper py-5">
         <div class="row">
-            <div class="primary col-lg-8 col-12">
+            <main class="primary col-lg-8 col-12" id="main-content">
                 <section class="testimonials section">
                     <div class="section-inner shadow-sm rounded">
                         <h2 class="heading">Professional Testimonials & Recommendations</h2>
@@ -435,7 +437,7 @@
                         </div><!--//content-->
                     </div><!--//section-inner-->
                 </section><!--//section-->
-            </div><!--//primary-->
+            </main><!--//primary-->
             
             <div class="secondary col-lg-4 col-12">
                 <aside class="info aside section">
@@ -503,7 +505,7 @@
     <footer class="footer">
         <div class="container text-center">
             <!--/* This template is free as long as you keep the attribution link below. Thank you for your support. :) If you'd like to use the template without the attribution, you can buy the commercial license via our website: themes.3rdwavemedia.com */-->
-            <small class="copyright">Designed with <span class="sr-only">love</span><i class="fas fa-heart"></i> by <a
+            <small class="copyright">Designed with <span class="visually-hidden">love</span><i class="fas fa-heart"></i> by <a
                     href="https://themes.3rdwavemedia.com" target="_blank" rel="noopener noreferrer">Xiaoying Riley</a> for developers</small>
         </div><!--//container-->
     </footer><!--//footer-->
