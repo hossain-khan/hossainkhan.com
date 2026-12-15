@@ -40,6 +40,6 @@ This is a snapshot of the website showcasing light and dark mode :last_quarter_m
 
 | 🌕 Light Mode | 🌑 Dark Mode |
 |------------|-----------|
-| ![hk-website-screenshot-light](archive/hk.com-snapshot/hossainkhan.com_light_2025_11_26.png) | ![hk-website-screenshot-dark](archive/hk.com-snapshot/hossainkhan.com_dark_2025_11_26.png) |
+| ![hk-website-screenshot-light](archive/hk.com-snapshot/hossainkhan.com_light_2026_12_14.png) | ![hk-website-screenshot-dark](archive/hk.com-snapshot/hossainkhan.com_dark_2026_12_14.png) |
 
 <!-- ![hk-website-screenshot](archive/hk.com-snapshot/snapshot-2025-02-small.jpg) -->
