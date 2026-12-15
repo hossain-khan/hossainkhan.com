@@ -25,6 +25,7 @@
 
 ## Vibe Coded Projects
 
+- [Artwork Service](https://artwork.gohk.xyz/docs): Open-access daily art microservice on Cloudflare Workers & R2 serving curated public-domain museum artwork for e-ink displays, mobile, and web
 - [FamilyFlow](https://family-expense-demo.gohk.xyz): Privacy-first family expense tracker template with D3 Sankey cash-flow diagrams, pluggable bank statement processors, and AI-agent customization
 - [Edge Code Playground](https://code-playground.gohk.xyz/docs): Serverless multi-language code execution gateway on Cloudflare Workers (Rust, Kotlin, Go, Python, TypeScript)
 - [Syntax Highlighting Service](https://github.com/hossain-khan/shiki-token-service): Lightweight Shiki token service bringing syntax highlighting to Android (Compose) and iOS (Swift)

@@ -640,6 +640,27 @@
       "type": "application"
     },
     {
+      "name": "Artwork Service",
+      "description": "Open-access daily art microservice built on Cloudflare Workers, R2, and Hono serving curated public-domain artworks from The Met, CMA, and V&A with multi-resolution image delivery for e-ink displays, mobile, and web. Built with AI-assisted development.",
+      "url": "https://artwork.gohk.xyz/docs",
+      "startDate": "2026",
+      "keywords": [
+        "Cloudflare Workers",
+        "Cloudflare R2",
+        "Hono",
+        "TypeScript",
+        "OpenAPI",
+        "Scalar"
+      ],
+      "highlights": [
+        "Deterministic daily public-domain artwork selection with 365-day non-repeat history and orientation variants",
+        "Multi-resolution image delivery and layout-ready metadata cached in Cloudflare R2",
+        "Pluggable museum providers (The Met, Cleveland Museum of Art, Victoria & Albert Museum)",
+        "Built with AI-assisted development (Vibe Coded)"
+      ],
+      "type": "application"
+    },
+    {
       "name": "Workbook: E-Ink & Print PDF",
       "description": "100% offline Android utility for e-ink tablets and large screens that generates custom K–3 vector PDF practice workbooks for handwriting, math, draw & write stories, shapes, and telling time. Built with AI-assisted development.",
       "url": "https://liquidlabs.ca/android/workbook/",
