@@ -577,7 +577,7 @@
       "highlights": [
         "Interactive device catalog browser",
         "Analysis of Android devices",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "application"
     },
@@ -596,7 +596,7 @@
         "Interactive mortgage calculator",
         "Acceleration strategies visualization",
         "Canadian mortgage-specific calculations",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "application"
     },
@@ -616,7 +616,7 @@
         "Automatic post synchronization between Bluesky and Mastodon",
         "GitHub Actions automation",
         "Python-based implementation",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "tool"
     },
@@ -635,7 +635,7 @@
         "Adventure-based math learning game",
         "Engaging gameplay for children",
         "Educational focus",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "application"
     },
@@ -656,7 +656,7 @@
         "Deterministic daily public-domain artwork selection with 365-day non-repeat history and orientation variants",
         "Multi-resolution image delivery and layout-ready metadata cached in Cloudflare R2",
         "Pluggable museum providers (The Met, Cleveland Museum of Art, Victoria & Albert Museum)",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "application"
     },
@@ -677,7 +677,7 @@
         "Available on Google Play Store",
         "E-ink-first high-contrast UI with zero animations and two-pane tablet workspace",
         "100% offline and private with zero internet permissions",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "application"
     },
@@ -698,7 +698,7 @@
         "Open-source template designed for 5-minute household customization via AI coding agents",
         "Interactive D3 Sankey cash-flow diagram and expense forecasting",
         "Local-first with optional Cloudflare Workers + D1 SQL sync",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "application"
     },
@@ -718,7 +718,7 @@
         "Available on Google Play Store",
         "Official showcase app for compose-highlight Jetpack Compose library",
         "Offline-first code notebook with SQLite FTS4 search and theme gallery",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "application"
     },
@@ -739,7 +739,7 @@
         "Available on Google Play Store",
         "On-device LLM inference using LiteRT-LM and Gemma models",
         "100% offline and private coding tutor",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "application"
     },
@@ -758,7 +758,7 @@
         "Collaborative camping trip planning",
         "Shared checklists and food planning",
         "Real-time synchronization",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "application"
     },
@@ -777,7 +777,7 @@
         "Waste collection pickup display",
         "Visual bin indicators",
         "Durham Region specific",
-        "Built with AI-assisted development (Vibe Coded)"
+        "Built with AI-assisted development"
       ],
       "type": "tool"
     },

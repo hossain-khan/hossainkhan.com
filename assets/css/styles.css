@@ -1213,8 +1213,8 @@ body[data-theme="dark"] .skills .skillset .level-bar {
     color: white !important;
 }
 
-/* ======= Vibe Coded Artifacts Section ======= */
-.vibe-coded-artifacts {
+/* ======= Agentic Engineering Projects Section ======= */
+.agentic-engineering-projects {
     margin-bottom: 2rem;
 }
 
@@ -1376,7 +1376,7 @@ body[data-theme="dark"] .skills .skillset .level-bar {
     font-size: 0.8rem;
 }
 
-/* Dark mode styles for Vibe Coded Artifacts */
+/* Dark mode styles for Agentic Engineering Projects */
 body[data-theme="dark"] .artifacts-viewport {
     background: linear-gradient(135deg, #1e2124 0%, #2c3e50 100%);
 }

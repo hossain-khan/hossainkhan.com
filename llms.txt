@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Portfolio & Projects](https://hossainkhan.com/): Main portfolio page showcasing latest Android projects, open-source contributions, vibe coded artifacts, and work experience
+- [Portfolio & Projects](https://hossainkhan.com/): Main portfolio page showcasing latest Android projects, open-source contributions, agentic engineering projects, and work experience
 - [Testimonials](https://hossainkhan.com/testimonials.html): 21 professional recommendations from colleagues across 12 different companies spanning 15+ years of experience
 - [Resume (JSON)](https://hossainkhan.com/resume.json): Structured career data in JSON Resume format
 
@@ -23,7 +23,7 @@
 - [GitHub PR Stats](https://github.com/hossain-khan/github-stats): Kotlin-based tool to analyze GitHub pull request statistics
 - [KGeoTimeline](https://github.com/hossain-khan/kgeo-timeline): Kotlin library for geographic timeline data
 
-## Vibe Coded Projects
+## Agentic Engineering Projects
 
 - [Artwork Service](https://artwork.gohk.xyz/docs): Open-access daily art microservice on Cloudflare Workers & R2 serving curated public-domain museum artwork for e-ink displays, mobile, and web
 - [FamilyFlow](https://family-expense-demo.gohk.xyz): Privacy-first family expense tracker template with D3 Sankey cash-flow diagrams, pluggable bank statement processors, and AI-agent customization
