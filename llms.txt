@@ -5,7 +5,7 @@
 ## Pages
 
 - [Portfolio & Projects](https://hossainkhan.com/): Main portfolio page showcasing latest Android projects, open-source contributions, agentic engineering projects, and work experience
-- [Testimonials](https://hossainkhan.com/testimonials.html): 21 professional recommendations from colleagues across 12 different companies spanning 15+ years of experience
+- [Testimonials](https://hossainkhan.com/testimonials.html): 21 professional recommendations from colleagues across 16 different companies spanning 15+ years of experience
 - [Resume (JSON)](https://hossainkhan.com/resume.json): Structured career data in JSON Resume format
 
 ## Key Projects
