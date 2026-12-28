@@ -13,6 +13,10 @@ This is a **static portfolio website** for Hossain Khan, hosted on GitHub Pages 
 
 ---
 
+## Side Design Language and Guideline
+
+See [DESIGN.md](DESIGN.md) for the site’s visual direction and guidelines for its shared components.
+
 ## Build & Validation Commands
 
 ### Prerequisites
