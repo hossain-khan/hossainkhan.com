@@ -135,13 +135,14 @@ Runs on: `push` (any branch)
 
 ---
 
-## Adding a Vibe Coded Project
+## Adding an Agentic Engineering Project
 
-When adding a new project to the **Vibe Coded Artifacts** section, update up to three files:
+When adding a new project to the **Agentic Engineering Projects** section, update up to three files:
 
 ### 1. `index.html` (Required)
-Add a new `.artifact-card` inside `<section class="vibe-coded-artifacts section" id="vibe-artifacts">` → `<div class="artifacts-container">`, **immediately before** the `<!-- Placeholder for future projects (always keep as last item) -->` card.
+Add a new `.artifact-card` inside `<section class="agentic-engineering-projects section" id="vibe-artifacts">` → `<div class="artifacts-container">`, **immediately before** the `<!-- Placeholder for future projects (always keep as last item) -->` card.
 
+- Keep the existing `#vibe-artifacts` anchor so published links continue to work. Use **Agentic Builds** for the navigation label.
 - Increment the comment number (`<!-- Project Card N: Project Name -->`).
 - Use a FontAwesome icon (`<i class="fas fa-..."></i>`) or a `30x30` icon `<img>` in `.artifact-thumbnail`.
 - Keep `.artifact-description` concise (1–2 sentences).
@@ -171,11 +172,11 @@ Add a new `.artifact-card` inside `<section class="vibe-coded-artifacts section"
 
 ### 2. `resume.json` (Recommended for major/published projects)
 Add an entry to the `projects` array following the JSON Resume schema:
-- Include `name`, `description` (ending with `"Built with AI-assisted development."`), `url`, `startDate`, `keywords`, `highlights` (including `"Built with AI-assisted development (Vibe Coded)"`), and `type` (e.g., `"application"`).
+- Include `name`, `description` (ending with `"Built with AI-assisted development."`), `url`, `startDate`, `keywords`, `highlights` (including `"Built with AI-assisted development"`), and `type` (e.g., `"application"`).
 - Verify valid JSON syntax before committing (`python3 -m json.tool resume.json > /dev/null`).
 
 ### 3. `llms.txt` (Recommended for flagship/published apps)
-Add a single markdown bullet under `## Key Projects`, `## Vibe Coded Projects`, or `## Open Source`:
+Add a single markdown bullet under `## Key Projects`, `## Agentic Engineering Projects`, or `## Open Source`:
 ```markdown
 - [Project Name](https://example.com): Short one-line summary
 ```
