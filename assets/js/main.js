@@ -1,150 +1,115 @@
 "use strict";
 
-//Enable tooltips everywhere
-var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-  return new bootstrap.Tooltip(tooltipTriggerEl)
-})
-
-// ======= Navigation & UX Enhancements ======= //
-
-// Back to top button functionality
 window.addEventListener('DOMContentLoaded', function() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
 
-    // Keep <meta name="color-scheme"> and root color-scheme synced with the manual dark mode toggle
+    // The switch plugin manages the body attribute and saved preference.
     const darkSwitch = document.getElementById('darkSwitch');
     const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
     if (darkSwitch) {
-        darkSwitch.addEventListener('change', function () {
+        darkSwitch.checked = document.body.dataset.theme === 'dark';
+        darkSwitch.addEventListener('change', () => {
             const scheme = darkSwitch.checked ? 'dark' : 'light';
             document.documentElement.style.colorScheme = scheme;
-            if (colorSchemeMeta) {
-                colorSchemeMeta.content = scheme;
-            }
+            if (colorSchemeMeta) colorSchemeMeta.content = scheme;
         });
     }
 
-    const backToTopBtn = document.getElementById('back-to-top');
+    const backToTop = document.getElementById('back-to-top');
     const progressBar = document.getElementById('reading-progress');
-    let usesScrollTimeline = false;
-
-    // Prefer native compositor-driven ScrollTimeline when supported and motion is not reduced
-    if (progressBar && !prefersReducedMotion && 'ScrollTimeline' in window) {
+    const usesScrollTimeline = progressBar && !prefersReducedMotion && 'ScrollTimeline' in window;
+    if (usesScrollTimeline) {
         progressBar.animate(
             [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
             {
-                timeline: new ScrollTimeline({
-                    source: document.scrollingElement,
-                    axis: 'block'
-                }),
+                timeline: new ScrollTimeline({ source: document.scrollingElement, axis: 'block' }),
                 fill: 'both'
             }
         );
-        usesScrollTimeline = true;
     }
 
-    // Show/hide back to top button and (fallback) update reading progress bar on compositor transform
-    window.addEventListener('scroll', function() {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    // Native fragments preserve history and skip-link focus. The mobile menu
+    // overlays content so closing it doesn't move the fragment destination.
+    const nav = document.getElementById('main-nav');
+    const sections = nav ? Array.from(nav.querySelectorAll('.nav-link[href^="#"]'), link => ({
+        link,
+        target: document.getElementById(link.hash.slice(1))
+    })).filter(section => section.target) : [];
 
-        if (progressBar && !usesScrollTimeline && !prefersReducedMotion) {
-            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-            progressBar.style.transform = 'scaleX(' + progress + ')';
+    if (nav) {
+        const menu = nav.querySelector('.navbar-collapse');
+        const toggle = nav.querySelector('.navbar-toggler');
+        function closeMenu() {
+            if (menu.classList.contains('show')) {
+                bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+            }
         }
 
-        if (backToTopBtn) {
-            if (scrollTop > 300) {
-                backToTopBtn.classList.add('show');
-            } else {
-                backToTopBtn.classList.remove('show');
+        menu.addEventListener('click', event => {
+            if (event.target.closest('.nav-link')) closeMenu();
+        });
+        nav.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menu.classList.contains('show')) {
+                closeMenu();
+                toggle.focus();
+            }
+        });
+    }
+
+    let currentLink;
+    function updateSection() {
+        // Two columns can intersect the reading line. Prefer the requested
+        // fragment while it's here, otherwise the most recent section start.
+        const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 16;
+        let active;
+        let nearest = -Infinity;
+        for (const { link, target } of sections) {
+            const { top, bottom } = target.getBoundingClientRect();
+            if (top > line || bottom <= line) continue;
+            if (link.hash === location.hash) {
+                active = link;
+                break;
+            }
+            if (top > nearest) {
+                active = link;
+                nearest = top;
             }
         }
-    }, { passive: true });
-    
-    // Back to top button click handler
-    if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            window.scrollTo({
-                top: 0,
-                behavior: scrollBehavior
-            });
+        if (active !== currentLink) {
+            if (currentLink) currentLink.removeAttribute('aria-current');
+            if (active) active.setAttribute('aria-current', 'location');
+            currentLink = active;
+        }
+    }
+
+    let scheduled = false;
+    function scheduleUpdate() {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+            scheduled = false;
+            if (nav) updateSection();
+            if (backToTop) backToTop.classList.toggle('show', window.scrollY > 300);
+            if (progressBar && !usesScrollTimeline && !prefersReducedMotion) {
+                const height = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0;
+                progressBar.style.transform = 'scaleX(' + progress + ')';
+            }
         });
     }
-    
-    // Smooth scroll for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            // Skip the back-to-top button as it's handled separately
-            if (this.id === 'back-to-top') return;
-            
-            e.preventDefault();
-            
-            // Auto-collapse navbar on mobile after clicking nav link
-            const navbarToggler = document.querySelector('.navbar-toggler');
-            const navbarCollapse = document.querySelector('.navbar-collapse');
-            
-            if (navbarToggler && navbarCollapse && !navbarToggler.classList.contains('collapsed')) {
-                // Check if we're on mobile (Bootstrap's collapse is active)
-                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
-                if (bsCollapse) {
-                    bsCollapse.hide();
-                }
-            }
-            
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                // Calculate navbar height and add some padding
-                const navbar = document.querySelector('.navbar');
-                const navbarHeight = navbar ? navbar.offsetHeight : 0;
-                const offset = navbarHeight + 20; // 20px extra padding
-                
-                const targetPosition = target.offsetTop - offset;
-                
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: scrollBehavior
-                });
-            }
-        });
-    });
-    
-    // Additional handler specifically for navbar links to ensure auto-collapse works
-    document.querySelectorAll('.navbar-nav .nav-link[href^="#"]').forEach(navLink => {
-        navLink.addEventListener('click', function() {
-            const navbarToggler = document.querySelector('.navbar-toggler');
-            const navbarCollapse = document.querySelector('.navbar-collapse');
-            
-            // Auto-collapse navbar on mobile when clicking navigation links
-            if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse) || new bootstrap.Collapse(navbarCollapse, {toggle: false});
-                bsCollapse.hide();
-            }
-        });
-    });
-    
-    // Add loading animations for project cards only when motion is not reduced
-    if (!prefersReducedMotion) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0.1 });
-        
-        document.querySelectorAll('.item.featured').forEach(item => {
-            item.style.opacity = '0';
-            item.style.transform = 'translateY(30px)';
-            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(item);
-        });
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('hashchange', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    if (nav && 'ResizeObserver' in window) {
+        const observer = new ResizeObserver(scheduleUpdate);
+        sections.forEach(({ target }) => observer.observe(target));
+        observer.observe(document.body);
     }
-    
+    scheduleUpdate();
+
     // Keep the full project catalog readable when JavaScript is unavailable.
     const portfolio = document.querySelector('.agentic-engineering-projects');
     if (portfolio) {
@@ -251,36 +216,35 @@ window.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('resize', updateNavButtons);
         updateNavButtons();
     }
+
+    loadBlogPosts();
 });
 
-/* Vanilla RSS - https://github.com/sdepold/vanilla-rss */
+// Leave the static description and blog link in place until there are posts.
+async function loadBlogPosts() {
+    const feed = document.getElementById('rss-feeds');
+    if (!feed || typeof RSS === 'undefined') return;
 
-	const rss = new RSS(
-	    document.querySelector("#rss-feeds"),
-	    //Change this to your own rss feeds
-        "https://hossain.dev/rss.xml",
-	    {
-		     // how many entries do you want?
-		    // default: 4
-		    // valid values: any integer
-		    limit: 3,
-		    
-		    
-		    // will request the API via https
-			// default: false
-			// valid values: false, true
-			ssl: true,
-		  
-			 // outer template for the html transformation
-			// default: "<ul>{entries}</ul>"
-			// valid values: any string
-			layoutTemplate: "<div class='items'>{entries}</div>",
-		
-			// inner template for each entry
-			// default: '<li><a href="{url}">[{author}@{date}] {title}</a><br/>{shortBodyPlain}</li>'
-			// valid values: any string
-			entryTemplate: '<div class="item"><h3 class="title"><a href="{url}" target="_blank">{title}</a></h3><div><p>{shortBodyPlain}</p><a class="more-link" href="{url}" target="_blank"><i class="fas fa-external-link-alt"></i>Read more</a></div></div>',
-		    
-	    }
-	);
-	rss.render();
+    const container = document.createElement('div');
+    try {
+        const rss = new RSS(container, 'https://hossain.dev/rss.xml', {
+            limit: 3,
+            filterLimit: 3,
+            filter: entry => /^https:\/\/hossain\.dev\//.test(entry.link) && Boolean(entry.title),
+            layoutTemplate: '<ul class="list-unstyled">{entries}</ul>',
+            entryTemplate: '<li>{post}</li>',
+            tokens: {
+                post(entry) {
+                    const link = document.createElement('a');
+                    link.href = entry.link;
+                    link.textContent = entry.title;
+                    return link.outerHTML;
+                }
+            }
+        });
+        await rss.render();
+        if (container.querySelector('li')) feed.replaceChildren(container.firstElementChild);
+    } catch {
+        // The external feed may be blocked or offline.
+    }
+}
