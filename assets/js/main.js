@@ -198,11 +198,9 @@ window.addEventListener('DOMContentLoaded', function() {
             scrollRightBtn.disabled = strip.scrollLeft >= maxScrollLeft;
         };
 
-        // Scroll step = card width (310px) + gap (20px) = 330px
-        const getScrollStep = () => {
-            const card = strip.querySelector('.project-banner-card');
-            return card ? card.offsetWidth + 20 : 330;
-        };
+        const firstCard = strip.firstElementChild;
+        const nextCard = firstCard.nextElementSibling;
+        const getScrollStep = () => nextCard.offsetLeft - firstCard.offsetLeft;
 
         scrollLeftBtn.addEventListener('click', function() {
             strip.scrollBy({ left: -getScrollStep(), behavior: scrollBehavior });
@@ -214,6 +212,10 @@ window.addEventListener('DOMContentLoaded', function() {
 
         strip.addEventListener('scroll', updateNavButtons, { passive: true });
         window.addEventListener('resize', updateNavButtons);
+        window.addEventListener('pageshow', updateNavButtons);
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(updateNavButtons).observe(strip);
+        }
         updateNavButtons();
     }
 
