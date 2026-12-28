@@ -46,7 +46,7 @@ The light palette pairs white surfaces with forest green. The dark palette uses 
 ## Interaction and review
 
 - Use native links for navigation and `details` / `summary` for disclosures so the content stays reachable without JavaScript. Keep keyboard focus visible and preserve room for the sticky bar above fragment targets.
-- Use short transitions for feedback. Shared transitions use `--speed` (160ms). Career disclosures expand and collapse in 220ms where supported. Honor reduced-motion preferences.
+- Use short transitions for feedback. Shared transitions use `--speed` (160ms). Portfolio and sidebar disclosures expand and collapse in 220ms where supported. Honor reduced-motion preferences.
 - Keep images proportionate and reserve their layout space with dimensions or an aspect ratio. Preserve loading priority for prominent imagery and lazy loading farther down the page.
 - When changing the design, review both themes and both pages on narrow and wide screens. Check keyboard operation, zoom, focus visibility, and wrapping around the 768px and 992px breakpoints. Run the validation commands in [AGENTS.md](AGENTS.md).
 
