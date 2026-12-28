@@ -586,499 +586,625 @@
 
                 <section class="agentic-engineering-projects section" id="vibe-artifacts">
                     <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading"><i class="fas fa-magic"></i> Agentic Engineering Projects</h2>
+                        <h2 class="heading mb-2"><i class="fas fa-layer-group" aria-hidden="true"></i> Agentic Engineering Projects</h2>
                         <div class="content">
                             <p class="intro">I built these apps, libraries, web services, and e-ink plugins with help from AI coding agents.</p>
-                            
-                            <!-- 16:9 Aspect Ratio Container -->
-                            <div class="artifacts-viewport">
-                                <div class="artifacts-container">
-                                    <!-- Project Card 1: TRMNL Android Buddy -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <img src="/assets/images/trmnl-buddy-trans-white.webp" alt="TRMNL Buddy Icon" width="30" height="30" loading="lazy">
+
+                            <div class="artifact-filters" role="group" aria-label="Filter projects" hidden>
+                                <button type="button" data-filter="featured" aria-pressed="true"><i class="fas fa-star" aria-hidden="true"></i> Featured</button>
+                                <button type="button" data-filter="all" aria-pressed="false">All</button>
+                                <button type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+                                <button type="button" data-filter="web" aria-pressed="false">Web</button>
+                                <button type="button" data-filter="cloud" aria-pressed="false">APIs &amp; cloud</button>
+                                <button type="button" data-filter="tools" aria-pressed="false">Libraries &amp; tools</button>
+                                <button type="button" data-filter="eink" aria-pressed="false">E-ink &amp; integrations</button>
+                            </div>
+                            <p class="artifact-status visually-hidden" role="status"></p>
+
+                            <div class="artifacts-container" id="agentic-project-grid">
+                                <!-- Project Card 1: CodeMateX -->
+                                <article class="artifact-card" data-categories="mobile">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-robot"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">TRMNL Buddy</h4>
-                                            <p class="artifact-description">Companion app to monitor and manage TRMNL e-ink displays with battery tracking, device health monitoring, and content feeds</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Android</span>
-                                                <span class="tech-tag">Kotlin</span>
-                                                <span class="tech-tag">Jetpack Compose</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/trmnl-android-buddy" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Android app</span>
+                                            <h3 class="artifact-title">CodeMateX</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Practice coding with a private AI tutor and 600+ lessons on Android.</p>
+                                    <p class="artifact-detail">LiteRT-LM runs Gemma on the device, so tutoring works offline.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Android</span>
+                                        <span class="tech-tag">LiteRT-LM</span>
+                                        <span class="tech-tag">Gemma</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://play.google.com/store/apps/details?id=dev.hossain.codematex&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Google Play for CodeMateX">
+                                            <i class="fa-brands fa-google-play" aria-hidden="true"></i> Google Play
+                                        </a>
+                                        <a href="https://github.com/hossain-khan/android-code-with-ai" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for CodeMateX">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 2: Camp Mate -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-campground"></i>
+                                <!-- Project Card 2: Edge Code Playground -->
+                                <article class="artifact-card" data-categories="cloud tools">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-bolt"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Camp Mate</h4>
-                                            <p class="artifact-description">Plan, pack, and coordinate camping trips with friends. Collaborative checklists, food planning, and real-time synchronization.</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">React</span>
-                                                <span class="tech-tag">Collaboration</span>
-                                                <span class="tech-tag">Planning</span>
-                                            </div>
-                                            <a href="https://camping.gohk.xyz/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Plan Camping Trips
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Cloud API</span>
+                                            <h3 class="artifact-title">Edge Code Playground</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Run Rust, Kotlin, Go, Python, and TypeScript through one API.</p>
+                                    <p class="artifact-detail">Cloudflare Workers handle rate limiting and cache responses at the edge.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Cloudflare Workers</span>
+                                        <span class="tech-tag">Hono</span>
+                                        <span class="tech-tag">OpenAPI</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://code-playground.gohk.xyz/docs" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="API docs for Edge Code Playground">
+                                            <i class="fas fa-book" aria-hidden="true"></i> API docs
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 3: Android Keep Alive -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-heartbeat"></i>
+                                <!-- Project Card 3: FamilyFlow -->
+                                <article class="artifact-card" data-categories="web">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-wallet"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Android Keep Alive</h4>
-                                            <p class="artifact-description">A simple app to keep specific apps alive by checking if they are running and restarting them automatically</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Android</span>
-                                                <span class="tech-tag">Kotlin</span>
-                                                <span class="tech-tag">Services</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/android-keep-alive" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Web app</span>
+                                            <h3 class="artifact-title">FamilyFlow</h3>
                                         </div>
                                     </div>
-
-                                    <!-- Project Card 4: Android Device Catalog Browser -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fab fa-android"></i>
-                                        </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Android Device Catalog</h4>
-                                            <p class="artifact-description">Interactive browser for exploring and analyzing Android devices from the official Device Catalog. Available as web app and native Android app.</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">React</span>
-                                                <span class="tech-tag">Vite</span>
-                                                <span class="tech-tag">Android</span>
-                                            </div>
-                                            <a href="https://android-device.gohk.xyz/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Web Browser
-                                            </a>
-                                            <a href="https://play.google.com/store/apps/details?id=dev.hossain.devicecatalog&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fa-brands fa-google-play"></i> Get Android App
-                                            </a>
-                                        </div>
+                                    <p class="artifact-description">Track household spending with a customizable web app template and interactive D3 cash flow diagrams.</p>
+                                    <p class="artifact-detail">Local storage keeps data on your device unless you enable Cloudflare D1 sync.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">React</span>
+                                        <span class="tech-tag">TypeScript</span>
+                                        <span class="tech-tag">D3 Sankey</span>
+                                        <span class="tech-tag">Cloudflare D1</span>
                                     </div>
+                                    <div class="artifact-links">
+                                        <a href="https://family-expense-demo.gohk.xyz" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Live demo for FamilyFlow">
+                                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live demo
+                                        </a>
+                                        <a href="https://github.com/hossain-khan/family-expense-tracker-template" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for FamilyFlow">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 5: JSON5-Kotlin -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
+                                <!-- Project Card 4: Android Compose Highlight -->
+                                <article class="artifact-card" data-categories="tools">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
                                             <i class="fas fa-code"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">JSON5-Kotlin</h4>
-                                            <p class="artifact-description">Robust JSON5 parser and serializer for Kotlin with modern architecture and type safety</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Kotlin</span>
-                                                <span class="tech-tag">JSON5</span>
-                                                <span class="tech-tag">Serialization</span>
-                                            </div>
-                                            <a href="https://hossain-khan.github.io/json5-kotlin/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View Library Docs
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Android library</span>
+                                            <h3 class="artifact-title">Android Compose Highlight</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Add syntax highlighting for 190+ languages to Jetpack Compose apps.</p>
+                                    <p class="artifact-detail">A WebView runs Highlight.js while Compose handles text selection and accessibility.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Android</span>
+                                        <span class="tech-tag">Compose</span>
+                                        <span class="tech-tag">Highlight.js</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://hossain.dev/posts/syntax-highlighting-on-android-highlight-js-native-compose-engine/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Blog post for Android Compose Highlight">
+                                            <i class="fas fa-newspaper" aria-hidden="true"></i> Blog post
+                                        </a>
+                                        <a href="https://github.com/hossain-khan/android-compose-highlight" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for Android Compose Highlight">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 6: Canadian Mortgage Accelerator Calculator -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-calculator"></i>
+                                <!-- Project Card 5: Workbook: E-Ink & Print PDF -->
+                                <article class="artifact-card" data-categories="mobile eink">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-book-open"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Canadian Mortgage Accelerator</h4>
-                                            <p class="artifact-description">Interactive mortgage calculator with acceleration strategies to help Canadian homeowners pay off mortgages faster</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">React</span>
-                                                <span class="tech-tag">TypeScript</span>
-                                                <span class="tech-tag">Charts</span>
-                                            </div>
-                                            <a href="https://mortgage.gohk.xyz/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Calculate Mortgage
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Android app · E-ink</span>
+                                            <h3 class="artifact-title">Workbook: E-Ink &amp; Print PDF</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Create K–3 practice workbooks for handwriting, math, and more on e-ink tablets.</p>
+                                    <p class="artifact-detail">The app generates printable vector PDFs offline and needs no internet permission.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Android</span>
+                                        <span class="tech-tag">Compose</span>
+                                        <span class="tech-tag">Circuit</span>
+                                        <span class="tech-tag">E-Ink PDF</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://play.google.com/store/apps/details?id=dev.hossain.workbook" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Google Play for Workbook: E-Ink &amp; Print PDF">
+                                            <i class="fa-brands fa-google-play" aria-hidden="true"></i> Google Play
+                                        </a>
+                                        <a href="https://liquidlabs.ca/android/workbook/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="App info for Workbook: E-Ink &amp; Print PDF">
+                                            <i class="fas fa-circle-info" aria-hidden="true"></i> App info
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 7: Social Sync -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-sync-alt"></i>
+                                <!-- Project Card 6: Artwork Service -->
+                                <article class="artifact-card" data-categories="cloud eink">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-palette"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Social Sync</h4>
-                                            <p class="artifact-description">Python-based tool to automatically sync posts from Bluesky to Mastodon with GitHub Actions automation</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Python</span>
-                                                <span class="tech-tag">API</span>
-                                                <span class="tech-tag">Automation</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/social-sync" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Cloud API · E-ink</span>
+                                            <h3 class="artifact-title">Artwork Service</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Display a different public domain artwork each day on e-ink screens, phones, and the web.</p>
+                                    <p class="artifact-detail">The API tracks 365 days of selections to avoid repeats and caches image sizes in Cloudflare R2.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Cloudflare R2</span>
+                                        <span class="tech-tag">Hono</span>
+                                        <span class="tech-tag">OpenAPI</span>
+                                        <span class="tech-tag">TypeScript</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://artwork.gohk.xyz/docs" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="API docs for Artwork Service">
+                                            <i class="fas fa-book" aria-hidden="true"></i> API docs
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 8: Kids Math Adventure -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
+                                <!-- Project Card 7: TRMNL Buddy -->
+                                <article class="artifact-card" data-categories="mobile eink">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <img src="/assets/images/trmnl-buddy-trans-white.webp" alt="TRMNL Buddy Icon" width="30" height="30" loading="lazy">
+                                        </div>
+                                        <div>
+                                            <span class="artifact-type">Android app · E-ink</span>
+                                            <h3 class="artifact-title">TRMNL Buddy</h3>
+                                        </div>
+                                    </div>
+                                    <p class="artifact-description">Monitor TRMNL displays from Android. Check battery levels, device health, and content feeds.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Android</span>
+                                        <span class="tech-tag">Kotlin</span>
+                                        <span class="tech-tag">Jetpack Compose</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://github.com/hossain-khan/trmnl-android-buddy" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for TRMNL Buddy">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
+
+                                <!-- Project Card 8: Snippet -->
+                                <article class="artifact-card" data-categories="mobile tools">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-laptop-code"></i>
+                                        </div>
+                                        <div>
+                                            <span class="artifact-type">Android app</span>
+                                            <h3 class="artifact-title">Snippet</h3>
+                                        </div>
+                                    </div>
+                                    <p class="artifact-description">Save code snippets offline, preview syntax themes, and get AI coding help in a notebook built with Compose Highlight.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Android</span>
+                                        <span class="tech-tag">Compose</span>
+                                        <span class="tech-tag">AI</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://play.google.com/store/apps/details?id=dev.hossain.codesnippet&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Google Play for Snippet">
+                                            <i class="fa-brands fa-google-play" aria-hidden="true"></i> Google Play
+                                        </a>
+                                        <a href="https://liquidlabs.ca/android/snippet/index.html" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="App info for Snippet">
+                                            <i class="fas fa-circle-info" aria-hidden="true"></i> App info
+                                        </a>
+                                        <a href="https://github.com/hossain-khan/android-hi-light" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for Snippet">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
+
+                                <!-- Project Card 9: Android Device Catalog -->
+                                <article class="artifact-card" data-categories="mobile web">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fab fa-android"></i>
+                                        </div>
+                                        <div>
+                                            <span class="artifact-type">Android · Web app</span>
+                                            <h3 class="artifact-title">Android Device Catalog</h3>
+                                        </div>
+                                    </div>
+                                    <p class="artifact-description">Explore and compare specifications from the official Android Device Catalog on the web or on Android.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">React</span>
+                                        <span class="tech-tag">Vite</span>
+                                        <span class="tech-tag">Android</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://play.google.com/store/apps/details?id=dev.hossain.devicecatalog&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Google Play for Android Device Catalog">
+                                            <i class="fa-brands fa-google-play" aria-hidden="true"></i> Google Play
+                                        </a>
+                                        <a href="https://android-device.gohk.xyz/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Live app for Android Device Catalog">
+                                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live app
+                                        </a>
+                                    </div>
+                                </article>
+
+                                <!-- Project Card 10: Kids Math Adventure -->
+                                <article class="artifact-card" data-categories="mobile web">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
                                             <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M116,184a12,12,0,0,1-12,12H84v20a12,12,0,0,1-24,0V196H40a12,12,0,0,1,0-24H60V152a12,12,0,0,1,24,0v20h20A12,12,0,0,1,116,184ZM104,60H40a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24Zm48,116.06641h64a12,12,0,0,0,0-24H152a12,12,0,0,0,0,24Zm64,15.86718H152a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24Zm-64.48535-87.44824a12.00033,12.00033,0,0,0,16.9707,0L184,88.9707l15.51465,15.51465a12.0001,12.0001,0,0,0,16.9707-16.9707L200.9707,72l15.51465-15.51465a12.0001,12.0001,0,0,0-16.9707-16.9707L184,55.0293,168.48535,39.51465a12.0001,12.0001,0,0,0-16.9707,16.9707L167.0293,72,151.51465,87.51465A12.00062,12.00062,0,0,0,151.51465,104.48535Z"/>
                                             </svg>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Kids Math Adventure</h4>
-                                            <p class="artifact-description">Interactive educational game that makes learning math fun and engaging for children through adventure-based gameplay</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">React</span>
-                                                <span class="tech-tag">Android</span>
-                                                <span class="tech-tag">Education</span>
-                                            </div>
-                                            <a href="https://kids-math.gohk.xyz/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Play Math Adventure
-                                            </a>
-                                            <a href="https://play.google.com/store/apps/details?id=dev.hossain.mathtutor&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fa-brands fa-google-play"></i> Get Android App
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Android · Web app</span>
+                                            <h3 class="artifact-title">Kids Math Adventure</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Practice math through an interactive adventure game for kids on the web and Android.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">React</span>
+                                        <span class="tech-tag">Android</span>
+                                        <span class="tech-tag">Education</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://play.google.com/store/apps/details?id=dev.hossain.mathtutor&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Google Play for Kids Math Adventure">
+                                            <i class="fa-brands fa-google-play" aria-hidden="true"></i> Google Play
+                                        </a>
+                                        <a href="https://kids-math.gohk.xyz/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Live app for Kids Math Adventure">
+                                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live app
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 9: TRMNL Next Pickup Plugin -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-trash-alt"></i>
+                                <!-- Project Card 11: Android Keep Alive -->
+                                <article class="artifact-card" data-categories="mobile">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-heartbeat"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">TRMNL Next Pickup</h4>
-                                            <p class="artifact-description">TRMNL private plugin displaying next waste collection pickup day for Durham Region with visual bin indicators</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">TRMNL</span>
-                                                <span class="tech-tag">Liquid</span>
-                                                <span class="tech-tag">Plugin</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/trmnl-next-pickup-plugin" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Android app</span>
+                                            <h3 class="artifact-title">Android Keep Alive</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Automatically restart selected Android apps when they stop running.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Android</span>
+                                        <span class="tech-tag">Kotlin</span>
+                                        <span class="tech-tag">Services</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://github.com/hossain-khan/android-keep-alive" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for Android Keep Alive">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 10: TRMNL Max Payne Quotes Plugin -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-quote-left"></i>
+                                <!-- Project Card 12: Camp Mate -->
+                                <article class="artifact-card" data-categories="web">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-campground"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">TRMNL Max Payne Quotes</h4>
-                                            <p class="artifact-description">TRMNL plugin displaying iconic noir-style quotes from the Max Payne video game series on e-ink displays</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">TRMNL</span>
-                                                <span class="tech-tag">Liquid</span>
-                                                <span class="tech-tag">Plugin</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/trmnl-max-payne-quotes-plugin" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Web app</span>
+                                            <h3 class="artifact-title">Camp Mate</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Plan a camping trip with friends. Shared packing lists and meal plans update in real time.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">React</span>
+                                        <span class="tech-tag">Collaboration</span>
+                                        <span class="tech-tag">Planning</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://camping.gohk.xyz/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Live app for Camp Mate">
+                                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live app
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 11: TRMNL Elements Plugin -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-atom"></i>
+                                <!-- Project Card 13: Canadian Mortgage Accelerator -->
+                                <article class="artifact-card" data-categories="web">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-calculator"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">TRMNL Elements</h4>
-                                            <p class="artifact-description">Learn chemistry one element at a time! Display periodic table elements with atomic properties on your TRMNL e-ink device</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">TRMNL</span>
-                                                <span class="tech-tag">Liquid</span>
-                                                <span class="tech-tag">Plugin</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/trmnl-elements-plugin" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Web app</span>
+                                            <h3 class="artifact-title">Canadian Mortgage Accelerator</h3>
                                         </div>
                                     </div>
-
-                                    <!-- Project Card 12: TRMNL Google Photos Plugin -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-images"></i>
-                                        </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">TRMNL Google Photos</h4>
-                                            <p class="artifact-description">Display random photos from Google Photos shared albums on TRMNL e-ink displays with privacy-first design</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">TRMNL</span>
-                                                <span class="tech-tag">Liquid</span>
-                                                <span class="tech-tag">Plugin</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/trmnl-google-photos-plugin" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
-                                        </div>
+                                    <p class="artifact-description">Compare payment strategies and see how quickly you could pay off a Canadian mortgage.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">React</span>
+                                        <span class="tech-tag">TypeScript</span>
+                                        <span class="tech-tag">Charts</span>
                                     </div>
+                                    <div class="artifact-links">
+                                        <a href="https://mortgage.gohk.xyz/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Live app for Canadian Mortgage Accelerator">
+                                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live app
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 13: Image Insights API -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
+                                <!-- Project Card 14: Image Insights API -->
+                                <article class="artifact-card" data-categories="cloud">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
                                             <i class="fas fa-image"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Image Insights API</h4>
-                                            <p class="artifact-description">Lightweight REST API that analyzes images for perceptual brightness using Rec. 709 luminance with edge-based analysis</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Python</span>
-                                                <span class="tech-tag">FastAPI</span>
-                                                <span class="tech-tag">Docker</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/image-insights-api" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">REST API</span>
+                                            <h3 class="artifact-title">Image Insights API</h3>
                                         </div>
                                     </div>
-
-                                    <!-- Project Card 14: TRMNL Kung Fu Panda Quotes Plugin -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <svg height="40" width="40" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-label="Panda Face Icon" style="fill: #fff;"><path d="m210.574 298.095c13.291-39.886-1.344-62.965-22.773-66.983-25.862-4.847-44.194 4.018-72.33 40.184-28.129 36.166-18.747 91.078 29.473 92.423 40.183 1.11 56.256-37.503 65.63-65.624z"/><path d="m318.735 229.596c-25.447 10.71-30.701 28.426-17.41 68.304 9.374 28.129 25.439 66.749 65.631 65.632 48.221-1.329 57.594-56.242 29.466-92.423-28.13-36.158-52.232-52.224-77.687-41.513z"/><path d="m145.28 140.472c.344-2.877.532-5.801.532-8.756 0-40.277-32.632-72.917-72.901-72.917-40.263-.001-72.911 32.639-72.911 72.917 0 40.255 32.648 72.894 72.91 72.894 2.454 0 4.894-.117 7.286-.36 12.618-15.518 34.914-40.348 65.084-63.778z"/><path d="m439.091 61.613c-40.262 0-72.91 32.632-72.91 72.902 0 2.978.203 5.902.548 8.772 30.162 23.422 52.466 48.268 65.068 63.778 2.408.235 4.831.36 7.294.36 40.269 0 72.909-32.632 72.909-72.909 0-40.271-32.64-72.903-72.909-72.903z"/><path d="m322.581 420.461c-3.807-1.532-8.131.328-9.655 4.128-.978 2.455-2.283 4.449-3.847 6.137-2.338 2.541-5.355 4.417-8.912 5.707-3.542 1.29-7.6 1.931-11.727 1.931-3.448 0-6.926-.445-10.132-1.258-4.816-1.204-8.975-3.284-11.516-5.496-1.283-1.087-2.158-2.181-2.666-3.135-.5-.962-.696-1.744-.704-2.612v-29.418c6.731-1.188 17.121-4.862 27.308-15.964 5.348-5.825 9.053-22.148-4.503-28.536-7.059-3.322-17.504-4.003-30.224-4.003-12.727 0-23.164.68-30.231 4.003-13.548 6.388-9.843 22.711-4.495 28.536 10.186 11.101 20.576 14.776 27.307 15.964v29.418c-.008.587-.102 1.118-.305 1.696-.352 1.025-1.11 2.236-2.462 3.502-1.986 1.924-5.261 3.847-9.202 5.176-3.948 1.353-8.522 2.126-13.056 2.126-5.496.016-10.867-1.157-15.096-3.416-2.119-1.142-3.98-2.526-5.543-4.222-1.564-1.688-2.854-3.682-3.846-6.137-1.524-3.799-5.84-5.66-9.648-4.128-3.807 1.517-5.652 5.832-4.128 9.648 1.642 4.112 3.956 7.716 6.739 10.71 4.175 4.503 9.334 7.622 14.753 9.577 5.433 1.954 11.148 2.806 16.769 2.806 4.722 0 9.374-.601 13.783-1.72 6.606-1.681 12.681-4.472 17.527-8.599.384-.328.704-.735 1.071-1.079.008 0 .008.016.016.016 4.034 3.83 9.1 6.567 14.658 8.474 5.551 1.892 11.641 2.908 17.825 2.908 7.49-.007 15.182-1.493 22.078-5.16 3.44-1.829 6.668-4.221 9.452-7.223 2.783-2.995 5.097-6.598 6.747-10.71 1.517-3.815-.335-8.13-4.135-9.647z"/></svg>
-                                        </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">TRMNL Kung Fu Panda Quotes</h4>
-                                            <p class="artifact-description">Display daily wisdom and inspiration from all four Kung Fu Panda films with 80+ quotes, theme filtering, and smart rotation</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">TRMNL</span>
-                                                <span class="tech-tag">Liquid</span>
-                                                <span class="tech-tag">Plugin</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/trmnl-kung-fu-panda-quotes" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
-                                            <a href="https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Live Demo
-                                            </a>
-                                        </div>
+                                    <p class="artifact-description">Measure how bright an image looks using Rec. 709 luminance and analysis of the image edges.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Python</span>
+                                        <span class="tech-tag">FastAPI</span>
+                                        <span class="tech-tag">Docker</span>
                                     </div>
-
-                                    <!-- Project Card 15: TRMNL Badges -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-award"></i>
-                                        </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">TRMNL Badges</h4>
-                                            <p class="artifact-description">Dynamic SVG badges displaying statistics for TRMNL recipes with fast edge-based generation and official brand styling</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Badge</span>
-                                                <span class="tech-tag">TypeScript</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/trmnl-badges" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
-                                            <a href="https://hossain-khan.github.io/trmnl-badges/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Badge Builder
-                                            </a>
-                                        </div>
+                                    <div class="artifact-links">
+                                        <a href="https://github.com/hossain-khan/image-insights-api" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for Image Insights API">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
                                     </div>
+                                </article>
 
-                                    <!-- Project Card 16: Syntax Highlighting Service -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
+                                <!-- Project Card 15: Syntax Highlighting Service -->
+                                <article class="artifact-card" data-categories="cloud tools">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
                                             <i class="fas fa-highlighter"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Syntax Highlighting Service</h4>
-                                            <p class="artifact-description">Brings the Shiki syntax highlighting engine to Android (Compose) and iOS (Swift) via a lightweight token service, enabling rich code display in mobile apps</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Kotlin</span>
-                                                <span class="tech-tag">Swift</span>
-                                                <span class="tech-tag">Shiki</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/shiki-token-service" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
-                                            <a href="https://hossain.dev/posts/syntax-highlighting-on-android-bringing-shiki-engine-to-compose/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-book"></i> Read Blog Post
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Developer service</span>
+                                            <h3 class="artifact-title">Syntax Highlighting Service</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Use Shiki to highlight code in Android and iOS apps. A shared service returns tokens for Compose and Swift to render.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Kotlin</span>
+                                        <span class="tech-tag">Swift</span>
+                                        <span class="tech-tag">Shiki</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://hossain.dev/posts/syntax-highlighting-on-android-bringing-shiki-engine-to-compose/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Blog post for Syntax Highlighting Service">
+                                            <i class="fas fa-newspaper" aria-hidden="true"></i> Blog post
+                                        </a>
+                                        <a href="https://github.com/hossain-khan/shiki-token-service" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for Syntax Highlighting Service">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 17: Android Compose Highlight -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
+                                <!-- Project Card 16: JSON5-Kotlin -->
+                                <article class="artifact-card" data-categories="tools">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
                                             <i class="fas fa-code"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Android Compose Highlight</h4>
-                                            <p class="artifact-description">Jetpack Compose library for beautiful syntax highlighting powered by Highlight.js. Supports 190+ languages with native text selection and accessibility via hidden WebView bridge.</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Android</span>
-                                                <span class="tech-tag">Compose</span>
-                                                <span class="tech-tag">Highlight.js</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/android-compose-highlight" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
-                                            <a href="https://hossain.dev/posts/syntax-highlighting-on-android-highlight-js-native-compose-engine/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-newspaper"></i> Blog Post
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Kotlin library</span>
+                                            <h3 class="artifact-title">JSON5-Kotlin</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Parse and serialize JSON5 data in Kotlin with type safety.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Kotlin</span>
+                                        <span class="tech-tag">JSON5</span>
+                                        <span class="tech-tag">Serialization</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://hossain-khan.github.io/json5-kotlin/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Library docs for JSON5-Kotlin">
+                                            <i class="fas fa-book" aria-hidden="true"></i> Library docs
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 18: CodeMateX -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-robot"></i>
+                                <!-- Project Card 17: Social Sync -->
+                                <article class="artifact-card" data-categories="tools eink">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-sync-alt"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">CodeMateX</h4>
-                                            <p class="artifact-description">On-device AI coding tutor for Android leveraging LiteRT-LM runtime and Gemma models for 100% offline, private coding assistance</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Android</span>
-                                                <span class="tech-tag">LiteRT</span>
-                                                <span class="tech-tag">Gemma</span>
-                                            </div>
-                                            <a href="https://github.com/hossain-khan/android-code-with-ai" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> View on GitHub
-                                            </a>
-                                            <a href="https://play.google.com/store/apps/details?id=dev.hossain.codematex&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fa-brands fa-google-play"></i> Get Android App
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">Integration</span>
+                                            <h3 class="artifact-title">Social Sync</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Automatically publish Bluesky posts to Mastodon with a Python script that runs in GitHub Actions.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Python</span>
+                                        <span class="tech-tag">API</span>
+                                        <span class="tech-tag">Automation</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://github.com/hossain-khan/social-sync" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for Social Sync">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 19: Edge Code Playground -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-bolt"></i>
+                                <!-- Project Card 18: TRMNL Badges -->
+                                <article class="artifact-card" data-categories="eink tools">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-award"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Edge Code Playground</h4>
-                                            <p class="artifact-description">High-performance serverless code execution gateway running on Cloudflare Workers. Unifies Rust, Kotlin, Go, Python, and TypeScript playgrounds with sub-20ms global edge caching and rate limiting.</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">OpenAPI</span>
-                                                <span class="tech-tag">Hono</span>
-                                                <span class="tech-tag">TypeScript</span>
-                                            </div>
-                                            <a href="https://code-playground.gohk.xyz/docs" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Interactive API Docs
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">E-ink · Developer tool</span>
+                                            <h3 class="artifact-title">TRMNL Badges</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Generate SVG badges with current TRMNL recipe statistics at the edge.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">Badge</span>
+                                        <span class="tech-tag">TypeScript</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://hossain-khan.github.io/trmnl-badges/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Badge builder for TRMNL Badges">
+                                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Badge builder
+                                        </a>
+                                        <a href="https://github.com/hossain-khan/trmnl-badges" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for TRMNL Badges">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 20: Snippet -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-laptop-code"></i>
+                                <!-- Project Card 19: TRMNL Next Pickup -->
+                                <article class="artifact-card" data-categories="eink">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-trash-alt"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Snippet</h4>
-                                            <p class="artifact-description">Personal code notebook for Android and official showcase for compose-highlight with offline-first storage, syntax theme gallery, and AI code assistance</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Android</span>
-                                                <span class="tech-tag">Compose</span>
-                                                <span class="tech-tag">AI</span>
-                                            </div>
-                                            <a href="https://liquidlabs.ca/android/snippet/index.html" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Learn More
-                                            </a>
-                                            <a href="https://github.com/hossain-khan/android-hi-light" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fab fa-github"></i> View on GitHub
-                                            </a>
-                                            <a href="https://play.google.com/store/apps/details?id=dev.hossain.codesnippet&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fa-brands fa-google-play"></i> Get Android App
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">TRMNL plugin</span>
+                                            <h3 class="artifact-title">TRMNL Next Pickup</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">See Durham Region’s next waste collection date and which bins to put out on your TRMNL display.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">TRMNL</span>
+                                        <span class="tech-tag">Liquid</span>
+                                        <span class="tech-tag">Plugin</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://github.com/hossain-khan/trmnl-next-pickup-plugin" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for TRMNL Next Pickup">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 21: FamilyFlow -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-wallet"></i>
+                                <!-- Project Card 20: TRMNL Google Photos -->
+                                <article class="artifact-card" data-categories="eink">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-images"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">FamilyFlow</h4>
-                                            <p class="artifact-description">Privacy-first family expense tracker template with interactive D3 Sankey cash-flow diagrams, pluggable CSV/PDF/OCR bank statement processors, and AI-agent customization</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">React</span>
-                                                <span class="tech-tag">TypeScript</span>
-                                                <span class="tech-tag">D3 Sankey</span>
-                                                <span class="tech-tag">Cloudflare D1</span>
-                                            </div>
-                                            <a href="https://family-expense-demo.gohk.xyz" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Live Demo
-                                            </a>
-                                            <a href="https://github.com/hossain-khan/family-expense-tracker-template" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fab fa-github"></i> View on GitHub
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">TRMNL plugin</span>
+                                            <h3 class="artifact-title">TRMNL Google Photos</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Show a random photo from a shared Google Photos album on a TRMNL e-ink display.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">TRMNL</span>
+                                        <span class="tech-tag">Liquid</span>
+                                        <span class="tech-tag">Plugin</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://github.com/hossain-khan/trmnl-google-photos-plugin" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for TRMNL Google Photos">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 22: Workbook: E-Ink & Print PDF -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-book-open"></i>
+                                <!-- Project Card 21: TRMNL Elements -->
+                                <article class="artifact-card" data-categories="eink">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-atom"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Workbook: E-Ink &amp; Print PDF</h4>
-                                            <p class="artifact-description">100% offline Android utility for e-ink tablets and large screens that generates crisp K–3 vector PDF practice workbooks for handwriting, math, stories, shapes, and telling time</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Android</span>
-                                                <span class="tech-tag">Compose</span>
-                                                <span class="tech-tag">Circuit</span>
-                                                <span class="tech-tag">E-Ink PDF</span>
-                                            </div>
-                                            <a href="https://liquidlabs.ca/android/workbook/" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Learn More
-                                            </a>
-                                            <a href="https://play.google.com/store/apps/details?id=dev.hossain.workbook" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fa-brands fa-google-play"></i> Get Android App
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">TRMNL plugin</span>
+                                            <h3 class="artifact-title">TRMNL Elements</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Explore the periodic table one element at a time with atomic properties on your e-ink display.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">TRMNL</span>
+                                        <span class="tech-tag">Liquid</span>
+                                        <span class="tech-tag">Plugin</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://github.com/hossain-khan/trmnl-elements-plugin" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for TRMNL Elements">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Project Card 23: Artwork Service -->
-                                    <div class="artifact-card">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-palette"></i>
+                                <!-- Project Card 22: TRMNL Max Payne Quotes -->
+                                <article class="artifact-card" data-categories="eink">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <i class="fas fa-quote-left"></i>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">Artwork Service</h4>
-                                            <p class="artifact-description">Open-access daily art microservice on Cloudflare Workers &amp; R2 serving curated public-domain museum artwork and multi-resolution images for e-ink displays, mobile, and web</p>
-                                            <div class="artifact-tech">
-                                                <span class="tech-tag">Cloudflare R2</span>
-                                                <span class="tech-tag">Hono</span>
-                                                <span class="tech-tag">OpenAPI</span>
-                                                <span class="tech-tag">TypeScript</span>
-                                            </div>
-                                            <a href="https://artwork.gohk.xyz/docs" target="_blank" rel="noopener noreferrer" class="artifact-link">
-                                                <i class="fas fa-external-link-alt"></i> Interactive API Docs
-                                            </a>
+                                        <div>
+                                            <span class="artifact-type">TRMNL plugin</span>
+                                            <h3 class="artifact-title">TRMNL Max Payne Quotes</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Display noir quotes from the Max Payne game series on a TRMNL screen.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">TRMNL</span>
+                                        <span class="tech-tag">Liquid</span>
+                                        <span class="tech-tag">Plugin</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://github.com/hossain-khan/trmnl-max-payne-quotes-plugin" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for TRMNL Max Payne Quotes">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
 
-                                    <!-- Placeholder for future projects (always keep as last item) -->
-                                    <div class="artifact-card placeholder">
-                                        <div class="artifact-thumbnail">
-                                            <i class="fas fa-plus-circle"></i>
+                                <!-- Project Card 23: TRMNL Kung Fu Panda Quotes -->
+                                <article class="artifact-card" data-categories="eink">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="artifact-thumbnail" aria-hidden="true">
+                                            <svg height="40" width="40" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-label="Panda Face Icon" style="fill: #fff;"><path d="m210.574 298.095c13.291-39.886-1.344-62.965-22.773-66.983-25.862-4.847-44.194 4.018-72.33 40.184-28.129 36.166-18.747 91.078 29.473 92.423 40.183 1.11 56.256-37.503 65.63-65.624z"/><path d="m318.735 229.596c-25.447 10.71-30.701 28.426-17.41 68.304 9.374 28.129 25.439 66.749 65.631 65.632 48.221-1.329 57.594-56.242 29.466-92.423-28.13-36.158-52.232-52.224-77.687-41.513z"/><path d="m145.28 140.472c.344-2.877.532-5.801.532-8.756 0-40.277-32.632-72.917-72.901-72.917-40.263-.001-72.911 32.639-72.911 72.917 0 40.255 32.648 72.894 72.91 72.894 2.454 0 4.894-.117 7.286-.36 12.618-15.518 34.914-40.348 65.084-63.778z"/><path d="m439.091 61.613c-40.262 0-72.91 32.632-72.91 72.902 0 2.978.203 5.902.548 8.772 30.162 23.422 52.466 48.268 65.068 63.778 2.408.235 4.831.36 7.294.36 40.269 0 72.909-32.632 72.909-72.909 0-40.271-32.64-72.903-72.909-72.903z"/><path d="m322.581 420.461c-3.807-1.532-8.131.328-9.655 4.128-.978 2.455-2.283 4.449-3.847 6.137-2.338 2.541-5.355 4.417-8.912 5.707-3.542 1.29-7.6 1.931-11.727 1.931-3.448 0-6.926-.445-10.132-1.258-4.816-1.204-8.975-3.284-11.516-5.496-1.283-1.087-2.158-2.181-2.666-3.135-.5-.962-.696-1.744-.704-2.612v-29.418c6.731-1.188 17.121-4.862 27.308-15.964 5.348-5.825 9.053-22.148-4.503-28.536-7.059-3.322-17.504-4.003-30.224-4.003-12.727 0-23.164.68-30.231 4.003-13.548 6.388-9.843 22.711-4.495 28.536 10.186 11.101 20.576 14.776 27.307 15.964v29.418c-.008.587-.102 1.118-.305 1.696-.352 1.025-1.11 2.236-2.462 3.502-1.986 1.924-5.261 3.847-9.202 5.176-3.948 1.353-8.522 2.126-13.056 2.126-5.496.016-10.867-1.157-15.096-3.416-2.119-1.142-3.98-2.526-5.543-4.222-1.564-1.688-2.854-3.682-3.846-6.137-1.524-3.799-5.84-5.66-9.648-4.128-3.807 1.517-5.652 5.832-4.128 9.648 1.642 4.112 3.956 7.716 6.739 10.71 4.175 4.503 9.334 7.622 14.753 9.577 5.433 1.954 11.148 2.806 16.769 2.806 4.722 0 9.374-.601 13.783-1.72 6.606-1.681 12.681-4.472 17.527-8.599.384-.328.704-.735 1.071-1.079.008 0 .008.016.016.016 4.034 3.83 9.1 6.567 14.658 8.474 5.551 1.892 11.641 2.908 17.825 2.908 7.49-.007 15.182-1.493 22.078-5.16 3.44-1.829 6.668-4.221 9.452-7.223 2.783-2.995 5.097-6.598 6.747-10.71 1.517-3.815-.335-8.13-4.135-9.647z"/></svg>
                                         </div>
-                                        <div class="artifact-info">
-                                            <h4 class="artifact-title">More Coming Soon</h4>
-                                            <p class="artifact-description">I’m working on more AI-assisted projects.</p>
+                                        <div>
+                                            <span class="artifact-type">TRMNL plugin</span>
+                                            <h3 class="artifact-title">TRMNL Kung Fu Panda Quotes</h3>
                                         </div>
                                     </div>
+                                    <p class="artifact-description">Rotate through 80+ quotes from all four Kung Fu Panda films and filter them by theme.</p>
+                                    <div class="artifact-tech">
+                                        <span class="tech-tag">TRMNL</span>
+                                        <span class="tech-tag">Liquid</span>
+                                        <span class="tech-tag">Plugin</span>
+                                    </div>
+                                    <div class="artifact-links">
+                                        <a href="https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Live demo for TRMNL Kung Fu Panda Quotes">
+                                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live demo
+                                        </a>
+                                        <a href="https://github.com/hossain-khan/trmnl-kung-fu-panda-quotes" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="GitHub for TRMNL Kung Fu Panda Quotes">
+                                            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                        </a>
+                                    </div>
+                                </article>
+
+                                <!-- Placeholder for future projects (always keep as last item) -->
+                                <div class="artifact-card artifact-placeholder">
+                                    <i class="fas fa-plus-circle" aria-hidden="true"></i>
+                                    <h3 class="artifact-title">More Coming Soon</h3>
+                                    <p class="artifact-description">I’m working on more AI-assisted projects.</p>
                                 </div>
                             </div>
+                            <button class="artifact-more" type="button" aria-controls="agentic-project-grid" aria-expanded="false" hidden>Show all projects</button>
                         </div><!--//content-->
                     </div><!--//section-inner-->
                 </section><!--//agentic-engineering-projects-->
