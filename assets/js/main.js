@@ -219,6 +219,43 @@ window.addEventListener('DOMContentLoaded', function() {
         updateNavButtons();
     }
 
+    // Homepage recommendations preview controls (progressive enhancement)
+    const testimonialsSection = document.getElementById('testimonials');
+    if (testimonialsSection) {
+        const controls = testimonialsSection.querySelector('.testimonial-controls');
+        const items = Array.from(testimonialsSection.querySelectorAll('.testimonial-item'));
+        const position = testimonialsSection.querySelector('.testimonial-position');
+        const status = testimonialsSection.querySelector('.testimonial-status');
+
+        if (controls && items.length > 1) {
+            let currentIndex = 0;
+
+            function renderRecommendation(announce) {
+                items.forEach((item, index) => {
+                    item.hidden = index !== currentIndex;
+                });
+                if (position) {
+                    position.textContent = `${currentIndex + 1} of ${items.length}`;
+                }
+                if (announce && status) {
+                    const author = items[currentIndex].querySelector('.source .name')?.textContent.trim();
+                    status.textContent = `Showing recommendation ${currentIndex + 1} of ${items.length}${author ? ` from ${author}` : ''}.`;
+                }
+            }
+
+            controls.querySelectorAll('button[data-dir]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const dir = Number(button.dataset.dir) || 0;
+                    currentIndex = (currentIndex + dir + items.length) % items.length;
+                    renderRecommendation(true);
+                });
+            });
+
+            renderRecommendation(false);
+            controls.hidden = false;
+        }
+    }
+
     loadBlogPosts();
 });
 
