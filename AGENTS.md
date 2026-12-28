@@ -131,7 +131,7 @@ Runs on: `push` (any branch)
    - `resume.json` - JSON Resume career & project data
    - `llms.txt` - LLM discovery index of pages & key projects
 
-3. **Do not modify `archive/` directory** - Contains historical snapshots and third-party plugin sources
+3. **Do not modify existing files in `archive/`** - Contains historical snapshots and third-party plugin sources (adding new dated site preview screenshots under `archive/hk.com-snapshot/` is allowed when refreshing `README.md`)
 
 4. **Images go in `assets/images/`** - Use WebP format when possible for performance
 
@@ -195,6 +195,22 @@ Add a single markdown bullet under `## Key Projects`, `## Agentic Engineering Pr
 ```bash
 html-validate index.html && csstree-validator assets/css/
 ```
+
+---
+
+## Capturing Full-Page Site Preview Screenshots (`README.md`)
+
+When refreshing the light and dark mode previews in `README.md`:
+
+1. Save new dated PNGs under `archive/hk.com-snapshot/` without modifying older snapshots:
+   - `archive/hk.com-snapshot/hossainkhan.com_light_YYYY_MM_DD.png`
+   - `archive/hk.com-snapshot/hossainkhan.com_dark_YYYY_MM_DD.png`
+2. Serve the repo locally (`python3 -m http.server 8080 --bind 127.0.0.1`) and capture at **`1440px` width** (`deviceScaleFactor: 1`) using headless Chrome DevTools Protocol (`Page.captureScreenshot` with `captureBeyondViewport: true` and `clip` set to `{ x: 0, y: 0, width: 1440, height: document.documentElement.scrollHeight, scale: 1 }`) or Playwright (`page.screenshot({ fullPage: true })`).
+3. Before taking each screenshot:
+   - Set the theme via `localStorage.setItem('darkSwitch', 'light' | 'dark')`, toggle `data-theme="dark"` on `document.body`, and sync `#darkSwitch.checked`.
+   - Force `loading="eager"` on all `<img>` elements and wait for all images (`img.complete`) plus `document.fonts.ready` so lazy-loaded banners and Google Fonts render cleanly.
+   - Reset scroll to `y = 0` so the sticky navbar sits at the top and `#back-to-top` stays hidden.
+4. Update the image paths in the **Site Preview - Screenshot** table in `README.md`.
 
 ---
 
