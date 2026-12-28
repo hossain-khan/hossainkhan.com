@@ -55,7 +55,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- FontAwesome JS -->
     <script defer src="/assets/fontawesome/js/all.js"></script>
@@ -103,6 +103,13 @@
     }
     </script>
 
+    <noscript>
+        <style>
+            .theme-switch, .navbar-toggler { display: none; }
+            #main-nav { position: static; }
+            #navbarNav { display: block; position: static; max-height: none; }
+        </style>
+    </noscript>
 </head>
 
 <body>
@@ -110,7 +117,7 @@
         (function () {
             var saved = null;
             try { saved = localStorage.getItem('darkSwitch'); } catch (e) {}
-            var isDark = saved ? saved === 'dark' : true;
+            var isDark = saved !== 'light';
             var scheme = isDark ? 'dark' : 'light';
             var meta = document.querySelector('meta[name="color-scheme"]');
             if (meta) meta.content = scheme;
@@ -121,45 +128,42 @@
     <a href="#main-content" class="visually-hidden-focusable skip-link">Skip to main content</a>
 
     <!-- ******HEADER****** -->
-    <header class="header">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col">
-                    <img class="profile-image img-fluid float-start rounded-circle" src="/assets/images/profile_cartoon.webp" alt="Hossain Khan - Portrait" width="200" height="200" fetchpriority="high">
-                    <div class="profile-content">
-                        <h1 class="name">Hossain Khan</h1>
-                        <h2 class="desc">Software Engineer</h2>
-                        <ul class="social list-inline">
-                            <li class="list-inline-item"><a href="https://bsky.app/profile/hossain.dev" target="_blank" rel="noopener noreferrer" aria-label="Bluesky 🦋 Profile"><i class="fa-brands fa-bluesky"></i></a></li>
-                            <!-- <li class="list-inline-item"><a href="https://x.com/hossainkhan" target="_blank" rel="noopener noreferrer" aria-label="Twitter [X] Profile"><i class="fab fa-twitter"></i></a></li> -->
-                            <li class="list-inline-item"><a href="https://androiddev.social/@hossainkhan" target="_blank" rel="noopener noreferrer" aria-label="Mastodon Profile"><i class="fab fa-mastodon"></i></a></li>
-                            <li class="list-inline-item"><a href="https://hossain.dev/" target="_blank" rel="noopener noreferrer" aria-label="Blog"><i class="fa-solid fa-blog"></i></a></li>
-                            <li class="list-inline-item"><a href="https://www.linkedin.com/in/hossain" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a></li>
-                            <li class="list-inline-item"><a href="https://github.com/hossain-khan" target="_blank" rel="noopener noreferrer" aria-label="Github Profile"><i class="fab fa-github-alt"></i></a></li>
-                            <!-- <li class="list-inline-item"><a href="https://stackoverflow.com/users/132121/hossain-khan" target="_blank" rel="noopener noreferrer" aria-label="StackOverflow Profile"><i class="fab fa-stack-overflow"></i></a></li> -->
-                            <!-- <li class="list-inline-item"><a href="https://vision.hossainkhan.com/" target="_blank" rel="noopener noreferrer" aria-label="Photography Profile"><i class="fas fa-camera-retro"></i></a></li> -->
-                            <li class="list-inline-item last-item"><a href="https://www.instagram.com/hossainkhan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a></li>
-                        </ul>
-                    </div><!--//profile-->
-                </div><!--//col-->
-                <div class="col-12 col-md-auto">
-                    <div class="dark-mode-switch d-flex">
-                        <div class="form-check form-switch mx-auto mx-md-0">
-                            <input type="checkbox" class="form-check-input me-2" id="darkSwitch">
-                            <label class="custom-control-label" for="darkSwitch">Dark Mode</label>
-                        </div>
-                    </div><!--//dark-mode-switch-->
-                    <a class="btn btn-cta-primary" href="mailto:hello@hossain.dev?Subject=Hello%20Hossain"><i class="far fa-paper-plane"></i> Say Hello!</a>
-                </div><!--//col-->
-            </div><!--//row-->
-        </div><!--//container-->
+    <header class="header" id="top">
+        <div class="container profile">
+            <img class="profile-image rounded-circle" src="/assets/images/profile_cartoon.webp" alt="Illustration of Hossain Khan" width="200" height="200" fetchpriority="high">
+            <div class="identity">
+                <h1>Hossain Khan</h1>
+                <p class="role">Senior Software Engineer at <strong>Slack</strong></p>
+                <p class="profile-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Toronto, Canada · 15+ years of experience</p>
+            </div>
+            <p class="specialties">Android · Kotlin · Agentic Engineering</p>
+            <ul class="social list-unstyled d-flex flex-wrap align-items-center mb-0">
+                <li><a href="https://github.com/hossain-khan" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> <span>GitHub</span></a></li>
+                <li><a href="https://www.linkedin.com/in/hossain" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> <span>LinkedIn</span></a></li>
+                <li><a href="https://hossain.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-pen-nib" aria-hidden="true"></i> <span>Blog</span></a></li>
+                <li><a href="https://bsky.app/profile/hossain.dev" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><i class="fab fa-bluesky" aria-hidden="true"></i></a></li>
+                <li><a href="https://androiddev.social/@hossainkhan" target="_blank" rel="noopener noreferrer" aria-label="Mastodon"><i class="fab fa-mastodon" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.instagram.com/hossainkhan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+            </ul>
+            <div class="profile-actions d-flex align-items-center gap-3">
+                <label class="theme-switch" for="darkSwitch">
+                    <input type="checkbox" class="visually-hidden" id="darkSwitch">
+                    <span class="visually-hidden">Dark mode</span>
+                    <span class="theme-options" aria-hidden="true">
+                        <span><i class="fas fa-sun"></i></span>
+                        <span><i class="fas fa-moon"></i></span>
+                    </span>
+                </label>
+                <a class="btn btn-cta-primary" href="mailto:hello@hossain.dev?Subject=Hello%20Hossain"><i class="far fa-paper-plane" aria-hidden="true"></i> Say Hello!</a>
+            </div>
+        </div>
     </header><!--//header-->
 
     <!-- ******NAVIGATION****** -->
-    <nav class="navbar navbar-expand-md navbar-dark bg-primary sticky-top" id="main-nav">
+    <nav class="navbar navbar-expand-md sticky-top" id="main-nav" aria-label="Portfolio sections">
         <div class="container">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+            <button class="navbar-toggler collapsed" type="button" aria-label="Toggle navigation" aria-controls="navbarNav" aria-expanded="false" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars" aria-hidden="true"></i> Menu
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
@@ -177,37 +181,26 @@
         <div class="reading-progress-bar" id="reading-progress"></div>
     </nav><!--//navigation-->
 
-    <div class="container sections-wrapper py-5">
+    <div class="container sections-wrapper">
         <div class="row">
-            <main class="primary col-lg-8 col-12" id="main-content">
+            <main class="primary col-lg-8 col-12" id="main-content" tabindex="-1">
                 <section class="about section" id="about">
-                    <div class="section-inner shadow-sm rounded">
+                    <div class="section-inner">
                         <h2 class="heading">About Me</h2>
                         <div class="content">
-                            <p>I’m Hossain Khan, a Senior Software Engineer with over 15 years of experience, passionate
-                                about crafting intuitive interfaces that connect people through technology. Currently,
-                                I’m at Slack on the Ecosystem team, building the Android app’s platform features
-                                like Block Kit, AI agents, Slack Apps, and more. My career began as a web developer and
-                                has since evolved into mobile technologies, where I thrive on tackling challenging
-                                projects.</p>
-
-                            <p>Always eager to learn and try new things, I have worked on diverse Android projects
-                                ranging from streaming media to e-commerce to hardware integration for smart connected
-                                devices.</p>
-
-                            <p>In my AI-assisted development work, I use tools like Claude Code, Gemini CLI, Cursor,
-                                GitHub Copilot, and GitHub Spark. I define the problem, make design decisions, and review
-                                the code that agents propose. Explore my <a href="#vibe-artifacts" class="text-decoration-none" style="color: inherit; opacity: 0.7;">Agentic Builds</a>.</p>
-
-                            <p>Beyond code, continuous learning and creativity come from tech news, TED Talks, and
-                                YouTube. I'm particularly fascinated by the intersection of traditional software development and emerging AI capabilities. Feel free to reach out for mentorship or collaboration on AI-assisted development projects. Let’s
-                                connect on exciting opportunities or ideas!</p>
+                            <p>I started out building websites and eventually fell in love with Android development.
+                                On Slack’s Ecosystem team, I work on how people use apps, workflows, and AI agents on Android.
+                                One of my projects has been moving Block Kit from Android Views to Jetpack Compose.</p>
+                            <p>Outside work, I build everything from an offline coding tutor to an e-ink plugin that tells me
+                                which bins to put out on garbage day. I use coding agents to explore ideas, set the design
+                                direction myself, and review the code they propose. Take a look at my
+                                <a href="#vibe-artifacts">Agentic Builds</a>.</p>
                         </div><!--//content-->
                     </div><!--//section-inner-->
                 </section><!--//section-->
 
                 <section class="latest section" id="latest-projects">
-                    <div class="section-inner shadow-sm rounded">
+                    <div class="section-inner">
                         <h2 class="heading">Latest Projects</h2>
                         <div class="content">
 
@@ -216,7 +209,7 @@
                                 <p class="summary">On-device AI coding tutor for Android with guided interactive courses — 100% private, offline-first, and zero subscription fees.</p>
                                 <div class="featured-image has-ribbon">
                                     <a href="https://play.google.com/store/apps/details?id=dev.hossain.codematex&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
-                                        <img class="img-fluid project-image rounded shadow-sm" src="/assets/images/projects/codematex-banner.webp" alt="CodeMateX App Banner Image" width="1200" height="586" fetchpriority="high">
+                                        <img class="img-fluid project-image" src="/assets/images/projects/codematex-banner.webp" alt="CodeMateX App Banner Image" width="1200" height="586" fetchpriority="high">
                                     </a>
                                     <div class="ribbon">
                                         <div class="text">New</div>
@@ -242,7 +235,7 @@
                                 <p class="summary">Fun math practice for K-2 kids with games, badges, and our friendly Math Pup! 🐶</p>
                                 <div class="featured-image">
                                     <a href="https://liquidlabs.ca/android/math-tutor/index.html" target="_blank" rel="noopener noreferrer">
-                                        <img class="img-fluid project-image rounded shadow-sm" src="/assets/images/projects/banner-full-width-sm.webp" alt="Kids Math Pup Tutor App Banner Image" width="1200" height="508" loading="lazy">
+                                        <img class="img-fluid project-image" src="/assets/images/projects/banner-full-width-sm.webp" alt="Kids Math Pup Tutor App Banner Image" width="1200" height="508" loading="lazy">
                                     </a>
                                 </div>
                                 <div class="desc text-start">
@@ -265,7 +258,7 @@
 
                             <div class="projects-catalog-section">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h3 class="projects-catalog-title mb-0"><i class="fas fa-layer-group text-theme"></i> More Projects <span class="badge rounded-pill bg-light text-success border">16</span></h3>
+                                    <h3 class="projects-catalog-title mb-0"><i class="fas fa-layer-group text-theme"></i> More Projects <span class="badge rounded-pill">16</span></h3>
                                     <div class="projects-scroll-hints d-none d-md-flex gap-2">
                                         <button class="btn btn-sm btn-outline-secondary projects-nav-btn" id="projectsScrollLeft" aria-label="Scroll projects left" type="button">
                                             <i class="fas fa-chevron-left"></i>
@@ -585,7 +578,7 @@
                 </section><!--//section-->
 
                 <section class="agentic-engineering-projects section" id="vibe-artifacts">
-                    <div class="section-inner shadow-sm rounded">
+                    <div class="section-inner">
                         <h2 class="heading mb-2"><i class="fas fa-layer-group" aria-hidden="true"></i> Agentic Engineering Projects</h2>
                         <div class="content">
                             <p class="intro">I built these apps, libraries, web services, and e-ink plugins with help from AI coding agents.</p>
@@ -1210,7 +1203,7 @@
                 </section><!--//agentic-engineering-projects-->
 
                 <section class="projects section" id="open-source">
-                    <div class="section-inner shadow-sm rounded">
+                    <div class="section-inner">
                         <h2 class="heading"><i class="fab fa-github"></i> Open-Source and Other Projects</h2>
                         <div class="content">
                             <div class="item">
@@ -1291,7 +1284,7 @@
                 </section><!--//section-->
 
                 <section class="experience section" id="experience">
-                    <div class="section-inner shadow-sm rounded">
+                    <div class="section-inner">
                         <h2 class="heading">Work Experience</h2>
                         <div class="content">
 
@@ -1433,7 +1426,7 @@
                             </div><!--//item-->
 
                             <div class="item">
-                                <h3 class="title">Sr. Android Engineer / Team Lead (Consultant) - <span class="place"><a href="#">Connected Inc.</a></span> <span class="year">(2017 - 2018)</span></h3>
+                                <h3 class="title">Sr. Android Engineer / Team Lead (Consultant) - <span class="place">Connected Inc.</span> <span class="year">(2017 - 2018)</span></h3>
                                 <p>Created a complete solution for connected media device and a companion Android application to support device communication and media content discovery.</p>
 
                                 <ul>
@@ -1460,7 +1453,7 @@
 
                             </div><!--//item-->
                             <div class="item">
-                                <h3 class="title">Platform Lead | Android - <span class="place"><a href="#">dubdub Inc.</a></span> <span class="year">(2016 - 2017)</span></h3>
+                                <h3 class="title">Platform Lead | Android - <span class="place">dubdub Inc.</span> <span class="year">(2016 - 2017)</span></h3>
 
                                 <ul>
                                     <li>Worked with management to set priorities for upcoming releases and define stories accordingly</li>
@@ -1476,7 +1469,7 @@
                                 </ul>
                             </div><!--//item-->
                             <div class="item">
-                                <h3 class="title">Sr. Android Engineer | Team Lead - <span class="place"><a href="#">dubdub Inc.</a></span> <span class="year">(2016 - 2017)</span></h3>
+                                <h3 class="title">Sr. Android Engineer | Team Lead - <span class="place">dubdub Inc.</span> <span class="year">(2016 - 2017)</span></h3>
                                 <ul>
                                     <li>Worked with management to set priorities for upcoming releases and define stories accordingly</li>
                                     <li>Worked with UI/UX team to refine app experience</li>
@@ -1503,7 +1496,7 @@
                             </div><!--//item-->
 
                             <div class="item">
-                                <h3 class="title">Sr. Android Engineer - <span class="place"><a href="#">QuickPlay Media</a></span> <span class="year">(2015 - 2016)</span></h3>
+                                <h3 class="title">Sr. Android Engineer - <span class="place">QuickPlay Media</span> <span class="year">(2015 - 2016)</span></h3>
                                 <p>Worked with R&amp;D android development team for current and future products.</p>
                                 <ul>
                                     <li>Refactor and enhance existing library features, provide better solution where
@@ -1517,7 +1510,7 @@
 
 
                             <div class="item">
-                                <h3 class="title">Android Engineer - <span class="place"><a href="#">QuickPlay Media</a></span><span class="year">(2012 - 2014)</span></h3>
+                                <h3 class="title">Android Engineer - <span class="place">QuickPlay Media</span> <span class="year">(2012 - 2014)</span></h3>
                                 <ul>
                                     <li>Managed, helped and guided team members to achieve sprint &amp; project goals</li>
                                     <li>Participated in daily scrum meetings and provide updates</li>
@@ -1553,114 +1546,74 @@
             </main><!--//primary-->
 
             <div class="secondary col-lg-4 col-12">
-                <aside class="info aside section" aria-label="Contact Information">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading visually-hidden">Basic Information</h2>
-                        <div class="content">
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-map-marked-alt"></i><span class="visually-hidden">Location:</span>Toronto, Ontario, Canada</li>
-                                <li><i class="fas fa-envelope"></i><span class="visually-hidden">Email:</span><a href="mailto:hello@hossain.dev?Subject=Hello%20there">hello@hossain.dev</a></li>
-                                <li><i class="fas fa-link"></i><span class="visually-hidden">Website:</span><a href="#">hossainkhan.com</a></li>
-                                <li><i class="fas fa-camera"></i><span class="visually-hidden">Portfolio:</span><a href="https://vision.hossainkhan.com/">vision.hossainkhan.com</a></li>
-                                <li><i class="fas fa-pencil-alt"></i><span class="visually-hidden">Blog:</span><a href="https://hossain.dev/">hossain.dev</a></li>
+                <aside class="info aside section" aria-labelledby="contact-heading">
+                    <div class="section-inner">
+                        <h2 class="heading" id="contact-heading">Contact &amp; Links</h2>
+                        <ul class="contact-list list-unstyled mb-0">
+                            <li><i class="fas fa-location-dot" aria-hidden="true"></i> Toronto, Ontario, Canada</li>
+                            <li><i class="far fa-envelope" aria-hidden="true"></i> <a href="mailto:hello@hossain.dev?Subject=Hello%20there">hello@hossain.dev</a></li>
+                            <li><i class="fas fa-link" aria-hidden="true"></i> <a href="https://hossainkhan.com/">hossainkhan.com</a></li>
+                            <li><i class="fas fa-camera" aria-hidden="true"></i> <a href="https://vision.hossainkhan.com/"><span class="visually-hidden">Photography at </span>vision.hossainkhan.com</a></li>
+                            <li><i class="fas fa-pen-nib" aria-hidden="true"></i> <a href="https://hossain.dev/"><span class="visually-hidden">Blog at </span>hossain.dev</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <aside class="skills aside section" aria-labelledby="skills-heading" id="skills">
+                    <div class="section-inner">
+                        <h2 class="heading" id="skills-heading">Technical Expertise</h2>
+                        <div class="skill-group">
+                            <h3>Android &amp; languages</h3>
+                            <ul class="list-unstyled skill-tags">
+                                <li>Kotlin</li>
+                                <li>Java</li>
+                                <li>Jetpack Compose</li>
+                                <li>Material 3</li>
+                                <li>Android SDK</li>
                             </ul>
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </aside><!--//aside-->
+                        </div>
+                        <div class="skill-group">
+                            <h3>Architecture &amp; data</h3>
+                            <ul class="list-unstyled skill-tags">
+                                <li>Circuit (MVI)</li>
+                                <li>MVVM</li>
+                                <li>Coroutines</li>
+                                <li>Flow</li>
+                                <li>Room</li>
+                                <li>SQLDelight</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group">
+                            <h3>AI-assisted development</h3>
+                            <ul class="list-unstyled skill-tags">
+                                <li>Claude Code</li>
+                                <li>GitHub Copilot</li>
+                                <li>Cursor</li>
+                                <li>Gemini CLI</li>
+                            </ul>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Delivery &amp; tooling</h3>
+                            <ul class="list-unstyled skill-tags">
+                                <li>GitHub Actions</li>
+                                <li>Jenkins</li>
+                                <li>Firebase</li>
+                                <li>Android Studio</li>
+                            </ul>
+                        </div>
+                        <details>
+                            <summary>How I use these tools</summary>
+                            <p><strong>Android &amp; languages.</strong> I led the move from Android Views to Compose for Block Kit at Slack. I started using Kotlin in 2017 after six years with Java. I’ve worked on native and hybrid apps across phones, tablets and TV, including media playback, animation, navigation, notifications and permissions.</p>
+                            <p><strong>Architecture &amp; data.</strong> I use Circuit to manage state in Compose and Flow to deliver updates to the UI. My Android work also spans MVP, Kotlin DSLs, Metro, Dagger/Hilt, Retrofit and OkHttp. I’ve used Jetpack components including ViewModel, Lifecycle, Paging, Data Binding, AppCompat, KTX, testing, preferences and multidex.</p>
+                            <p><strong>AI-assisted development.</strong> I’ve used coding agents on more than 20 projects, including apps, web services and e-ink plugins. I’ve also worked with Claude Sonnet and Opus, GitHub Spark, Junie, Goose and local models in Ollama.</p>
+                            <p><strong>Delivery &amp; tooling.</strong> I led the Android documentation portal at Slack and automated its review workflow. I’ve worked with CircleCI, Travis CI and Microsoft App Center. My development tools include GitHub, Fork, the Android Studio debugger, Postman and Charles.</p>
+                        </details>
+                    </div>
+                </aside>
 
-                <aside class="skills aside section" aria-label="Skills" id="skills">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Skills</h2>
-                        <div class="content">
-                            <p class="intro">
-                                I&rsquo;ve been working as software engineer for over <b>15+</b> years. Initially I started with web technologies and later migrated to mobile solutions. I've worked on both hybrid and native solutions for different Android device form factors.</p>
-                            <p><i class="far fa-hand-point-up"></i> <u>Tap on the <b>skill level</b></u> to get more details.</p>
-
-                            <div class="skillset">
-
-                                <div class="item">
-                                    <h3 class="level-title">Android Development<span
-                                            class="level-label" data-bs-toggle="tooltip" data-bs-placement="left" data-animation="true"
-                                            title="Native Android development for different form factors. Expert in Jetpack Compose, Material Design, modern architecture patterns (MVVM, Circuit/MVI), and popular libraries like Metro, Dagger/Hilt, Retrofit, OkHttp, Room, SQLDelight, Coroutines, and Flow."><i
-                                            class="fas fa-info-circle"></i> Expert</span></h3>
-                                    <progress class="level-bar" value="75" max="100" aria-label="Android Development proficiency"></progress>
-                                </div><!--//skill-item-->
-
-                                <div class="item">
-                                    <h3 class="level-title">Android Architectures<span
-                                            class="level-label" data-bs-toggle="tooltip" data-bs-placement="left" data-animation="true"
-                                            title="Expert in modern Android architectures including MVVM, Circuit (MVI), and MVP. Extensive experience building scalable, testable, and maintainable applications using these patterns at Slack."><i
-                                            class="fas fa-info-circle"></i> Pro</span></h3>
-                                    <progress class="level-bar" value="70" max="100" aria-label="Android Architectures proficiency"></progress>
-                                </div><!--//skill-item-->
-
-                                <div class="item">
-                                    <h3 class="level-title">Android Jetpack<span
-                                            class="level-label" data-bs-toggle="tooltip" data-bs-placement="left" data-animation="true"
-                                            title="Actively trying to learn different Jetpack components. Recently worked with AppCompat, Android KTX, Multidex, Test, Data Binding, Lifecycles,
-                                                Paging, ViewModel, Media & playback, Notifications, Permissions, Preferences, Animation & transitions, Layout, Room, Navigation, TV"><i
-                                            class="fas fa-info-circle"></i> Intermediate</span>
-                                    </h3>
-                                    <progress class="level-bar" value="45" max="100" aria-label="Android Jetpack proficiency"></progress>
-                                </div><!--//skill-item-->
-
-                                <div class="item">
-                                    <h3 class="level-title">Jetpack Compose<span class="level-label" data-bs-toggle="tooltip" data-bs-placement="left"
-                                                                                 data-animation="true"
-                                                                                 title="Leading Block Kit modernization from Android Views to Jetpack Compose at Slack. Extensive experience with Compose UI, state management, animations, and Circuit integration for production apps."><i
-                                            class="fas fa-info-circle"></i> Pro</span>
-                                    </h3>
-                                    <progress class="level-bar" value="65" max="100" aria-label="Jetpack Compose proficiency"></progress>
-                                </div><!--//skill-item-->
-
-                                <div class="item">
-                                    <h3 class="level-title">Java<span
-                                            class="level-label" data-bs-toggle="tooltip" data-bs-placement="left" data-animation="true"
-                                            title="6+ years of experience using Java in Android. However, last 7+ years have been Kotlin only. So, I might have forgotten most of Java by now."><i
-                                            class="fas fa-info-circle"></i> Intermediate</span></h3>
-                                    <progress class="level-bar" value="27" max="100" aria-label="Java proficiency"></progress>
-                                </div><!--//skill-item-->
-
-                                <div class="item">
-                                    <h3 class="level-title">Kotlin<span
-                                            class="level-label" data-bs-toggle="tooltip" data-bs-placement="left" data-animation="true"
-                                            title="7+ years of Kotlin experience since Google I/O 2017. Expert in Kotlin Coroutines, Flow, DSLs, and modern language features. All recent projects are 100% Kotlin."><i
-                                            class="fas fa-info-circle"></i> Pro</span></h3>
-                                    <progress class="level-bar" value="70" max="100" aria-label="Kotlin proficiency"></progress>
-                                </div><!--//skill-item-->
-
-                                <div class="item">
-                                    <h3 class="level-title">Tools/IDE<span class="level-label" data-bs-toggle="tooltip" data-bs-placement="left"
-                                                                           data-animation="true"
-                                                                           title="Proficient in Android Studio, GitHub, Git Fork, Debugger, Postman, Charles and so on."><i
-                                            class="fas fa-info-circle"></i> Pro</span></h3>
-                                    <progress class="level-bar" value="65" max="100" aria-label="Tools and IDE proficiency"></progress>
-                                </div><!--//skill-item-->
-
-                                <div class="item">
-                                    <h3 class="level-title">AI-Assisted Development<span class="level-label" data-bs-toggle="tooltip" data-bs-placement="left"
-                                                                           data-animation="true"
-                                                                           title="Proficient in AI-assisted development using Claude (Sonnet/Opus), Cursor AI, GitHub Copilot (Agent/Workspace), Junie, Project Goose, and local Ollama. Used AI tools to build 20+ projects, including Android apps, web services, and e-ink plugins. 🤖"><i
-                                            class="fas fa-info-circle"></i> Semi-pro</span></h3>
-                                    <progress class="level-bar" value="40" max="100" aria-label="AI-Assisted Development proficiency"></progress>
-                                </div><!--//skill-item-->
-
-                                <div class="item">
-                                    <h3 class="level-title">CI/CD & DevOps<span
-                                            class="level-label" data-bs-toggle="tooltip" data-bs-placement="left" data-animation="true"
-                                            title="Extensive experience with GitHub Actions, Jenkins Pipelines, Firebase, Circle CI, Travis CI, and Microsoft AppCenter. Led Android Docsite Initiative with automated workflows at Slack."><i
-                                            class="fas fa-info-circle"></i> Pro</span></h3>
-                                    <progress class="level-bar" value="55" max="100" aria-label="CI/CD and DevOps proficiency"></progress>
-                                </div><!--//skill-item-->
-
-                            </div>
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </aside><!--//section-->
-
-                <aside class="testimonials aside section" aria-label="Testimonials" id="testimonials">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Testimonials</h2>
+                <aside class="testimonials aside section" aria-label="Recommendations" id="testimonials">
+                    <div class="section-inner">
+                        <h2 class="heading">Recommendations</h2>
                         <div class="content">
                             <div class="item">
                                 <blockquote class="quote">
@@ -1700,120 +1653,91 @@
                     </div><!--//section-inner-->
                 </aside><!--//testimonials-section-->
 
-                <aside class="education aside section" aria-label="Education">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Education</h2>
+                <aside class="education aside section" aria-label="Education and credentials">
+                    <div class="section-inner">
+                        <h2 class="heading">Education &amp; Credentials</h2>
                         <div class="content">
                             <div class="item">
-                                <h3 class="title"><i class="fas fa-graduation-cap"></i> BSc in Computer Science</h3>
+                                <h3 class="title">BSc in Computer Science</h3>
                                 <h4 class="university">University of Windsor <span class="year">(2005-2008)</span></h4>
                             </div><!--//item-->
-                        </div><!--//education-content-->
-                    </div><!--//section-inner-->
-                </aside><!--//education-section-->
-
-                <aside class="education aside section" aria-label="Certifications">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Certifications</h2>
-                        <div class="content">
                             <div class="item">
-                                <h3 class="title"><i class="fas fa-graduation-cap"></i>Associate Android Developer</h3>
+                                <h3 class="title">Associate Android Developer</h3>
                                 <h4 class="university">Google <span class="year">(2017 - 2020)</span></h4>
-                                <p><img class="img-responsive university" src="/assets/images/aad_certificate_small.webp" alt="Associate Android Developer Certificate" width="150" height="150" loading="lazy"></p>
-                                <p><a class="more-link" href="https://www.credential.net/ioqs3hze?key=f199191c462c57d8489f89be040dbea1cc82387e27e230c0d6e8ae4bd5ba4657" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i>See Digital Certificate</a></p>
+                                <p><img class="img-fluid credential" src="/assets/images/aad_certificate_small.webp" alt="Associate Android Developer Certificate" width="150" height="150" loading="lazy"></p>
+                                <p><a class="more-link" href="https://www.credential.net/ioqs3hze?key=f199191c462c57d8489f89be040dbea1cc82387e27e230c0d6e8ae4bd5ba4657" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View certificate</a></p>
                             </div><!--//item-->
                             <div class="item">
-                                <h3 class="title"><i class="fas fa-graduation-cap"></i>CodementorX Certified Developer</h3>
+                                <h3 class="title">CodementorX Certified Developer</h3>
                                 <h4 class="university">codementor.io <span class="year">(2019 - Present)</span></h4>
-                                <p><a href="https://www.codementor.io/@hossainkhan" rel="noopener" target="_blank"><img class="img-responsive university" src="/assets/images/cmx-dev-badge.svg" alt="CodementorX Certified Developer Badge" width="230" height="92" loading="lazy"></a></p>
-                                <p><a class="more-link" href="https://www.codementor.io/@hossainkhan" rel="noopener" target="_blank"><i class="fas fa-external-link-alt"></i>See Profile &amp; Reserve</a></p>
+                                <p><a href="https://www.codementor.io/@hossainkhan" rel="noopener" target="_blank"><img class="img-fluid credential" src="/assets/images/cmx-dev-badge.svg" alt="CodementorX Certified Developer Badge" width="230" height="92" loading="lazy"></a></p>
+                                <p><a class="more-link" href="https://www.codementor.io/@hossainkhan" rel="noopener" target="_blank"><i class="fas fa-external-link-alt"></i> View profile &amp; book a session</a></p>
                             </div><!--//item-->
                         </div><!--//certification-content-->
                     </div><!--//section-inner-->
                 </aside><!--//certification-section-->
 
-                <aside class="languages aside section" aria-label="Spoken Language">
-                    <div class="section-inner shadow-sm rounded">
+                <aside class="languages aside section" aria-label="Languages">
+                    <div class="section-inner">
                         <h2 class="heading">Languages</h2>
-                        <div class="content">
-                            <ul class="list-unstyled">
-                                <li class="item">
-                                    <i class="fas fa-language"></i> <span class="title"><strong>Bengali:</strong></span>
-                                    <span class="level">Native Speaker <br class="visible-xs"><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i></span>
-                                </li><!--//item-->
-                                <li class="item">
-                                    <i class="fas fa-language"></i> <span class="title"><strong>English:</strong></span>
-                                    <span class="level">Professional Proficiency <br class="visible-sm visible-xs"><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star-half"></i></span>
-                                </li><!--//item-->
-                            </ul>
-                        </div><!--//languages-content-->
-                    </div><!--//section-inner-->
-                </aside><!--//languages-section-->
+                        <dl class="mb-0">
+                            <div><dt>Bengali</dt><dd>Native speaker</dd></div>
+                            <div><dt>English</dt><dd>Professional proficiency</dd></div>
+                        </dl>
+                    </div>
+                </aside>
 
-                <aside class="blog aside section" aria-label="Blog Posts">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Latest Blog Posts</h2>
-                        <p>Exploring ideas and insights...</p>
-                        <div id="rss-feeds" class="content">
-                            <!-- feed content loaded via ajax -->
-                        </div><!--//blog-content-->
-                    </div><!--//section-inner-->
-                </aside><!--//blog-section-->
+                <aside class="blog aside section" aria-label="Blog posts">
+                    <div class="section-inner">
+                        <h2 class="heading">Writing on hossain.dev</h2>
+                        <div id="rss-feeds">
+                            <p>Read my notes on Android, Kotlin and the projects I build outside work.</p>
+                        </div>
+                        <a class="more-link" href="https://hossain.dev/">Browse all posts <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </aside>
 
-                <aside class="list music aside section" aria-label="My Favourite Music">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Favourite coding music</h2>
-                        <div class="content">
-                            <p>I enjoy <i class="fas fa-heart"></i> ambient music while working. The following are some of the artists I listen to when I work on my projects.</p>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-headphones"></i> <a href="https://www.last.fm/music/Enigma" target="_blank" rel="noopener noreferrer">Enigma</a></li>
-                                <li><i class="fas fa-headphones"></i> <a href="https://www.last.fm/music/Eguana">Eguana</a></li>
-                                <li><i class="fas fa-headphones"></i> <a href="https://www.youtube.com/watch?v=as9BCiK16d0" target="_blank" rel="noopener noreferrer">Max Payne Theme Songs</a></li>
-                                <li><i class="fas fa-headphones"></i> <a href="https://www.last.fm/music/Yanni" target="_blank" rel="noopener noreferrer">Yanni</a></li>
-                            </ul>
-                        </div><!--//music-content-->
-                    </div><!--//section-inner-->
-                </aside><!--//music-section-->
-
-                <aside class="list music hobby aside section" aria-label="Hobby">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Hobby and activities</h2>
-                        <div class="content">
-                            <p>When I am not working, I enjoy various activities both indoor and outdoor.</p>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-globe"></i> Traveling around the world (<a href="/archive/travel/where-to.html">See travel map</a>)</li>
-                                <li><i class="fas fa-car"></i> Road trips through exciting terrain</li>
-                                <li><i class="fas fa-gamepad"></i> Playing video games</li>
-                                <li><i class="fas fa-utensils"></i> Trying out food from different restaurants</li>
-                                <li><i class="fas fa-camera-retro"></i> Taking photos</li>
-                            </ul>
-                        </div><!--//hobby-content-->
-                    </div><!--//section-inner-->
-                </aside><!--//hobby-section-->
+                <aside class="aside section" aria-label="Beyond code">
+                    <div class="section-inner">
+                        <h2 class="heading">Beyond Code</h2>
+                        <p>When I’m coding, I like listening to ambient music. My favourites include
+                            <a href="https://www.last.fm/music/Enigma" target="_blank" rel="noopener noreferrer">Enigma</a>,
+                            <a href="https://www.last.fm/music/Eguana">Eguana</a>,
+                            <a href="https://www.last.fm/music/Yanni" target="_blank" rel="noopener noreferrer">Yanni</a>
+                            and the <a href="https://www.youtube.com/watch?v=as9BCiK16d0" target="_blank" rel="noopener noreferrer">Max Payne theme songs</a>.</p>
+                        <p>I love <a href="/archive/travel/where-to.html">travelling the world</a>, scenic road trips,
+                            taking photos, playing video games and trying new restaurants.</p>
+                    </div>
+                </aside>
 
                 <aside class="list conferences aside section" aria-label="List of conferences attended">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Conferences</h2>
+                    <div class="section-inner">
+                        <h2 class="heading">Community &amp; Conferences</h2>
                         <div class="content">
                             <ul class="list-unstyled">
-                                <li><i class="far fa-calendar"></i> Present - Local meetups on Kotlin, Android.</li>
-                                <li><i class="far fa-calendar"></i> 2023 - <b>GitHub Universe</b> (Virtual)</li>
-                                <li><i class="far fa-calendar"></i> 2022 - <b>Android Dev Summit</b> (Virtual)</li>
-                                <li><i class="far fa-calendar"></i> 2021 - <b>Google I/O</b> (Virtual)</li>
-                                <li><i class="far fa-calendar"></i> 2020 - <b>GitHub Satellite</b> (Virtual, Online)</li>
-                                <li><i class="far fa-calendar"></i> 2019 - <b>DroidconTO</b> (Toronto, ON)</li>
-                                <li><i class="far fa-calendar"></i> 2019 - <b>Google I/O</b> (Extended, Toronto, ON)</li>
-                                <li><i class="far fa-calendar"></i> 2018 - <b>Android Dev Summit</b> (Online)</li>
-                                <li><i class="far fa-calendar"></i> 2018 - <b>Google I/O</b> (Online)</li>
-                                <li><i class="far fa-calendar"></i> 2017 - <b>AndroidTO</b> (Toronto, ON)</li>
-                                <li><i class="far fa-calendar"></i> 2016 - <b>AndroidTO</b> (Toronto, ON)</li>
-                                <li><i class="far fa-calendar"></i> 2014 - <b>AnDevCon</b> (San Francisco, CA)</li>
-                                <li><i class="far fa-calendar"></i> 2014 - <b>AndroidTO</b> (Toronto, ON)</li>
-                                <li><i class="far fa-calendar"></i> 2014 - <b>DroidCon</b> (New York, NY)</li>
-                                <li><i class="far fa-calendar"></i> 2013 - <b>GDG DevFest</b> (Waterloo, ON)</li>
-                                <li><i class="far fa-calendar"></i> 2013 - <b>Google I/O</b> (San Francisco, CA)</li>
-                                <li><i class="far fa-calendar"></i> 2012 - <b>AndroidTO</b> (Toronto, ON)</li>
+                                <li>Local Kotlin and Android meetups</li>
+                                <li>2023 - <b>GitHub Universe</b> (Virtual)</li>
+                                <li>2022 - <b>Android Dev Summit</b> (Virtual)</li>
+                                <li>2021 - <b>Google I/O</b> (Virtual)</li>
                             </ul>
+                            <details>
+                                <summary>Earlier conferences</summary>
+                                <ul class="list-unstyled mb-0">
+                                    <li>2020 - <b>GitHub Satellite</b> (Virtual, Online)</li>
+                                    <li>2019 - <b>DroidconTO</b> (Toronto, ON)</li>
+                                    <li>2019 - <b>Google I/O</b> (Extended, Toronto, ON)</li>
+                                    <li>2018 - <b>Android Dev Summit</b> (Online)</li>
+                                    <li>2018 - <b>Google I/O</b> (Online)</li>
+                                    <li>2017 - <b>AndroidTO</b> (Toronto, ON)</li>
+                                    <li>2016 - <b>AndroidTO</b> (Toronto, ON)</li>
+                                    <li>2014 - <b>AnDevCon</b> (San Francisco, CA)</li>
+                                    <li>2014 - <b>AndroidTO</b> (Toronto, ON)</li>
+                                    <li>2014 - <b>DroidCon</b> (New York, NY)</li>
+                                    <li>2013 - <b>GDG DevFest</b> (Waterloo, ON)</li>
+                                    <li>2013 - <b>Google I/O</b> (San Francisco, CA)</li>
+                                    <li>2012 - <b>AndroidTO</b> (Toronto, ON)</li>
+                                </ul>
+                            </details>
                         </div><!--//content-->
                     </div><!--//section-inner-->
                 </aside><!--//section-->
@@ -1837,8 +1761,7 @@
     <script defer src="/assets/plugins/popper.min.js"></script>
     <script defer src="/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
     <script defer src="/assets/plugins/vanilla-rss/dist/rss.global.min.js"></script>
-    <script defer src="/assets/plugins/dark-mode-switch/dark-mode-switch.min.js"></script>
-    <!-- custom js - initializes RSS, GitHub Calendar, Skills and so on -->
+    <script defer src="/assets/plugins/dark-mode-switch/dark-mode-switch.js"></script>
     <script defer src="/assets/js/main.js"></script>
     </body>
 </html>

@@ -56,7 +56,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- FontAwesome JS -->
     <script defer src="/assets/fontawesome/js/all.js"></script>
@@ -107,6 +107,7 @@
     }
     </script>
 
+    <noscript><style>.theme-switch { display: none; }</style></noscript>
 </head>
 
 <body class="testimonials-page">
@@ -114,7 +115,7 @@
         (function () {
             var saved = null;
             try { saved = localStorage.getItem('darkSwitch'); } catch (e) {}
-            var isDark = saved ? saved === 'dark' : true;
+            var isDark = saved !== 'light';
             var scheme = isDark ? 'dark' : 'light';
             var meta = document.querySelector('meta[name="color-scheme"]');
             if (meta) meta.content = scheme;
@@ -125,62 +126,49 @@
     <a href="#main-content" class="visually-hidden-focusable skip-link">Skip to main content</a>
 
     <!-- ******HEADER****** -->
-    <header class="header">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col">
-                    <img class="profile-image img-fluid float-start rounded-circle"
-                        src="/assets/images/profile_cartoon.webp" alt="Hossain Khan - Portrait" width="200" height="200" fetchpriority="high">
-                    <div class="profile-content">
-                        <h1 class="name">Hossain Khan</h1>
-                        <h2 class="desc">Software Engineer</h2>
-                        <ul class="social list-inline">
-                            <li class="list-inline-item"><a href="https://bsky.app/profile/hossain.dev" target="_blank" rel="noopener noreferrer"
-                                    aria-label="Bluesky 🦋 Profile"><i class="fa-brands fa-bluesky"></i></a></li>
-                            <!-- <li class="list-inline-item"><a href="https://x.com/hossainkhan" target="_blank" rel="noopener noreferrer" aria-label="Twitter [X] Profile"><i class="fab fa-twitter"></i></a></li> -->
-                            <li class="list-inline-item"><a href="https://androiddev.social/@hossainkhan"
-                                    target="_blank" rel="noopener noreferrer" aria-label="Mastodon Profile"><i class="fab fa-mastodon"></i></a>
-                            </li>
-                            <li class="list-inline-item"><a href="https://hossain.dev/" target="_blank" rel="noopener noreferrer"
-                                    aria-label="Blog"><i class="fa-solid fa-blog"></i></a></li>
-                            <li class="list-inline-item"><a href="https://www.linkedin.com/in/hossain" target="_blank" rel="noopener noreferrer"
-                                    aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a></li>
-                            <li class="list-inline-item"><a href="https://github.com/hossain-khan" target="_blank" rel="noopener noreferrer"
-                                    aria-label="Github Profile"><i class="fab fa-github-alt"></i></a></li>
-                            <!-- <li class="list-inline-item"><a href="https://stackoverflow.com/users/132121/hossain-khan" target="_blank" rel="noopener noreferrer" aria-label="StackOverflow Profile"><i class="fab fa-stack-overflow"></i></a></li> -->
-                            <!-- <li class="list-inline-item"><a href="https://vision.hossainkhan.com/" target="_blank" rel="noopener noreferrer" aria-label="Photography Profile"><i class="fas fa-camera-retro"></i></a></li> -->
-                            <li class="list-inline-item last-item"><a href="https://www.instagram.com/hossainkhan/"
-                                    target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
-                            </li>
-                        </ul>
-                    </div><!--//profile-->
-                </div><!--//col-->
-                <div class="col-12 col-md-auto">
-                    <div class="dark-mode-switch d-flex">
-                        <div class="form-check form-switch mx-auto mx-md-0">
-                            <input type="checkbox" class="form-check-input me-2" id="darkSwitch">
-                            <label class="custom-control-label" for="darkSwitch">Dark Mode</label>
-                        </div>
-                    </div><!--//dark-mode-switch-->
-                    <a class="btn btn-cta-primary" href="mailto:hello@hossain.dev?Subject=Hello%20Hossain"><i
-                            class="far fa-paper-plane"></i> Say Hello!</a>
-                </div><!--//col-->
-            </div><!--//row-->
-        </div><!--//container-->
+    <header class="header" id="top">
+        <div class="container profile">
+            <img class="profile-image rounded-circle" src="/assets/images/profile_cartoon.webp" alt="Illustration of Hossain Khan" width="200" height="200" fetchpriority="high">
+            <div class="identity">
+                <h1>Hossain Khan</h1>
+                <p class="role">Senior Software Engineer at <strong>Slack</strong></p>
+                <p class="profile-meta"><i class="fas fa-location-dot" aria-hidden="true"></i> Toronto, Canada · 15+ years of experience</p>
+            </div>
+            <p class="specialties">Android · Kotlin · Agentic Engineering</p>
+            <ul class="social list-unstyled d-flex flex-wrap align-items-center mb-0">
+                <li><a href="https://github.com/hossain-khan" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> <span>GitHub</span></a></li>
+                <li><a href="https://www.linkedin.com/in/hossain" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> <span>LinkedIn</span></a></li>
+                <li><a href="https://hossain.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-pen-nib" aria-hidden="true"></i> <span>Blog</span></a></li>
+                <li><a href="https://bsky.app/profile/hossain.dev" target="_blank" rel="noopener noreferrer" aria-label="Bluesky"><i class="fab fa-bluesky" aria-hidden="true"></i></a></li>
+                <li><a href="https://androiddev.social/@hossainkhan" target="_blank" rel="noopener noreferrer" aria-label="Mastodon"><i class="fab fa-mastodon" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.instagram.com/hossainkhan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+            </ul>
+            <div class="profile-actions d-flex align-items-center gap-3">
+                <label class="theme-switch" for="darkSwitch">
+                    <input type="checkbox" class="visually-hidden" id="darkSwitch">
+                    <span class="visually-hidden">Dark mode</span>
+                    <span class="theme-options" aria-hidden="true">
+                        <span><i class="fas fa-sun"></i></span>
+                        <span><i class="fas fa-moon"></i></span>
+                    </span>
+                </label>
+                <a class="btn btn-cta-primary" href="mailto:hello@hossain.dev?Subject=Hello%20Hossain"><i class="far fa-paper-plane" aria-hidden="true"></i> Say Hello!</a>
+            </div>
+        </div>
     </header><!--//header-->
 
-    <div class="container sections-wrapper py-5">
+    <div class="container sections-wrapper">
         <div class="row">
-            <main class="primary col-lg-8 col-12" id="main-content">
+            <main class="primary col-lg-8 col-12" id="main-content" tabindex="-1">
                 <section class="testimonials section">
-                    <div class="section-inner shadow-sm rounded">
+                    <div class="section-inner">
                         <h2 class="heading">Professional Testimonials & Recommendations</h2>
                         <div class="content">
                             <p class="lead">Recommendations from colleagues, managers, and clients I've had the pleasure of working with over the years.</p>
                             <p><a class="btn btn-outline-primary mb-4" href="/index.html"><i class="fas fa-arrow-left"></i> Back to Portfolio</a></p>
                             
                             <!-- Recent Testimonials (2025-2021) -->
-                            <div class="testimonial-group mb-5">
+                            <div class="testimonial-group mb-5" id="recent">
                                 <h3 class="group-heading">Recent Testimonials (2021-2025)</h3>
                                 
                                 <div class="item mb-4">
@@ -190,7 +178,7 @@
                                     <p class="source">
                                         <span class="name">Zac Sweers</span><br>
                                         <span class="title">Staff Software Engineer at Slack</span><br>
-                                        <small class="text-muted">April 2025 <a href="https://bsky.app/profile/zacsweers.dev/post/3lo2agpl6ek2i" target="_blank" rel="noopener noreferrer" class="text-primary"><i class="fas fa-external-link-alt"></i></a></small>
+                                        <small class="source-date">April 2025 <a href="https://bsky.app/profile/zacsweers.dev/post/3lo2agpl6ek2i" target="_blank" rel="noopener noreferrer" aria-label="View original recommendation on Bluesky"><i class="fas fa-external-link-alt"></i></a></small>
                                     </p>
                                 </div><!--//item-->
 
@@ -201,7 +189,7 @@
                                     <p class="source">
                                         <span class="name">Martin Klapetek</span><br>
                                         <span class="title">Sr. Software Engineer at Slack</span><br>
-                                        <small class="text-muted">November 2024</small>
+                                        <small class="source-date">November 2024</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -212,7 +200,7 @@
                                     <p class="source">
                                         <span class="name">Simon Tse</span><br>
                                         <span class="title">Staff Software Engineer at Slack</span><br>
-                                        <small class="text-muted">January 2024</small>
+                                        <small class="source-date">January 2024</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -223,7 +211,7 @@
                                     <p class="source">
                                         <span class="name">Simon Tse</span><br>
                                         <span class="title">Staff Software Engineer at Slack</span><br>
-                                        <small class="text-muted">February 2023</small>
+                                        <small class="source-date">February 2023</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -234,7 +222,7 @@
                                     <p class="source">
                                         <span class="name">Garvan Keeley</span><br>
                                         <span class="title">Staff iOS Engineer at DoorDash</span><br>
-                                        <small class="text-muted">October 2024</small>
+                                        <small class="source-date">October 2024</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -245,13 +233,13 @@
                                     <p class="source">
                                         <span class="name">Derek Wheeler</span><br>
                                         <span class="title">Product Innovator at Boyd Interactive</span><br>
-                                        <small class="text-muted">April 2021</small>
+                                        <small class="source-date">April 2021</small>
                                     </p>
                                 </div><!--//item-->
                             </div><!--//testimonial-group-->
 
                             <!-- Mid-Career Testimonials (2017-2019) -->
-                            <div class="testimonial-group mb-5">
+                            <div class="testimonial-group mb-5" id="mid-career">
                                 <h3 class="group-heading">Mid-Career Growth (2017-2019)</h3>
                                 
                                 <div class="item mb-4">
@@ -261,7 +249,7 @@
                                     <p class="source">
                                         <span class="name">Farhan Nomani</span><br>
                                         <span class="title">VP of Product at VTS</span><br>
-                                        <small class="text-muted">January 2019</small>
+                                        <small class="source-date">January 2019</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -272,13 +260,13 @@
                                     <p class="source">
                                         <span class="name">Shehzad Akbar</span><br>
                                         <span class="title">Principal Product Manager at Thoughtworks</span><br>
-                                        <small class="text-muted">January 2019</small>
+                                        <small class="source-date">January 2019</small>
                                     </p>
                                 </div><!--//item-->
                             </div><!--//testimonial-group-->
 
                             <!-- Professional Development (2014-2017) -->
-                            <div class="testimonial-group mb-5">
+                            <div class="testimonial-group mb-5" id="professional">
                                 <h3 class="group-heading">Professional Development (2014-2017)</h3>
                                 
                                 <div class="item mb-4">
@@ -288,7 +276,7 @@
                                     <p class="source">
                                         <span class="name">Doug Doe</span><br>
                                         <span class="title">Chief Technology Officer at Stage TEN</span><br>
-                                        <small class="text-muted">May 2017</small>
+                                        <small class="source-date">May 2017</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -299,7 +287,7 @@
                                     <p class="source">
                                         <span class="name">Dan Witmer</span><br>
                                         <span class="title">Head of Customer Delivery & Account Management at Redevi Inc.</span><br>
-                                        <small class="text-muted">January 2015</small>
+                                        <small class="source-date">January 2015</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -310,7 +298,7 @@
                                     <p class="source">
                                         <span class="name">Josh Allen</span><br>
                                         <span class="title">Staff Software Engineer at Slack</span><br>
-                                        <small class="text-muted">October 2014</small>
+                                        <small class="source-date">October 2014</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -321,7 +309,7 @@
                                     <p class="source">
                                         <span class="name">Matt Bush</span><br>
                                         <span class="title">Technical Delivery Manager at Appian Corporation</span><br>
-                                        <small class="text-muted">October 2014</small>
+                                        <small class="source-date">October 2014</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -332,7 +320,7 @@
                                     <p class="source">
                                         <span class="name">Sebastian Jakubowski</span><br>
                                         <span class="title">Software Development Manager at Amazon</span><br>
-                                        <small class="text-muted">October 2014</small>
+                                        <small class="source-date">October 2014</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -343,7 +331,7 @@
                                     <p class="source">
                                         <span class="name">Giancarlo Pacheco</span><br>
                                         <span class="title">Senior Software Engineer at DIRECTV</span><br>
-                                        <small class="text-muted">October 2014</small>
+                                        <small class="source-date">October 2014</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -354,7 +342,7 @@
                                     <p class="source">
                                         <span class="name">Steve Shin</span><br>
                                         <span class="title">Principal 2, Technical Program Manager, Software Engineering at DIRECTV</span><br>
-                                        <small class="text-muted">October 2014</small>
+                                        <small class="source-date">October 2014</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -365,7 +353,7 @@
                                     <p class="source">
                                         <span class="name">Vitaliy Akudovich</span><br>
                                         <span class="title">Principal Software Developer at RSA Security</span><br>
-                                        <small class="text-muted">October 2014</small>
+                                        <small class="source-date">October 2014</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -376,13 +364,13 @@
                                     <p class="source">
                                         <span class="name">Benedict Lau</span><br>
                                         <span class="title">CTO at EQTY Lab</span><br>
-                                        <small class="text-muted">September 2014</small>
+                                        <small class="source-date">September 2014</small>
                                     </p>
                                 </div><!--//item-->
                             </div><!--//testimonial-group-->
 
                             <!-- Early Career (2009-2013) -->
-                            <div class="testimonial-group mb-5">
+                            <div class="testimonial-group mb-5" id="early-career">
                                 <h3 class="group-heading">Early Career (2009-2013)</h3>
                                 
                                 <div class="item mb-4">
@@ -392,7 +380,7 @@
                                     <p class="source">
                                         <span class="name">David Fernandez</span><br>
                                         <span class="title">Software Engineer at Coinsquare (acquired by Mogo)</span><br>
-                                        <small class="text-muted">October 2013</small>
+                                        <small class="source-date">October 2013</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -403,7 +391,7 @@
                                     <p class="source">
                                         <span class="name">Reza Khan</span><br>
                                         <span class="title">Chief Technology Officer at FutureVault</span><br>
-                                        <small class="text-muted">April 2012</small>
+                                        <small class="source-date">April 2012</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -414,7 +402,7 @@
                                     <p class="source">
                                         <span class="name">Ryan Payne</span><br>
                                         <span class="title">Founder at Lush Concepts</span><br>
-                                        <small class="text-muted">September 2011</small>
+                                        <small class="source-date">September 2011</small>
                                     </p>
                                 </div><!--//item-->
 
@@ -425,7 +413,7 @@
                                     <p class="source">
                                         <span class="name">Abdullah Rubiyath</span><br>
                                         <span class="title">Engineering Manager, Video Metrics at Meta</span><br>
-                                        <small class="text-muted">January 2009</small>
+                                        <small class="source-date">January 2009</small>
                                     </p>
                                 </div><!--//item-->
                             </div><!--//testimonial-group-->
@@ -445,7 +433,7 @@
             
             <div class="secondary col-lg-4 col-12">
                 <aside class="info aside section">
-                    <div class="section-inner shadow-sm rounded">
+                    <div class="section-inner">
                         <h2 class="heading">About These Testimonials</h2>
                         <div class="content">
                             <p>These professional recommendations span over 15 years of my career, from early days as a software developer to leadership roles in mobile and platform engineering.</p>
@@ -469,26 +457,26 @@
                             
                             <h3 class="sub-heading">Key Highlights</h3>
                             <ul class="list-unstyled">
-                                <li><i class="fas fa-check-circle text-success"></i> Leadership & Mentorship</li>
-                                <li><i class="fas fa-check-circle text-success"></i> Technical Excellence</li>
-                                <li><i class="fas fa-check-circle text-success"></i> Team Collaboration</li>
-                                <li><i class="fas fa-check-circle text-success"></i> Problem Solving</li>
-                                <li><i class="fas fa-check-circle text-success"></i> Client Relations</li>
-                                <li><i class="fas fa-check-circle text-success"></i> Innovation & Learning</li>
+                                <li><i class="fas fa-check-circle"></i> Leadership & Mentorship</li>
+                                <li><i class="fas fa-check-circle"></i> Technical Excellence</li>
+                                <li><i class="fas fa-check-circle"></i> Team Collaboration</li>
+                                <li><i class="fas fa-check-circle"></i> Problem Solving</li>
+                                <li><i class="fas fa-check-circle"></i> Client Relations</li>
+                                <li><i class="fas fa-check-circle"></i> Innovation & Learning</li>
                             </ul>
                         </div><!--//content-->
                     </div><!--//section-inner-->
                 </aside><!--//aside-->
                 
                 <aside class="testimonials-nav aside section">
-                    <div class="section-inner shadow-sm rounded">
+                    <div class="section-inner">
                         <h2 class="heading">Navigation</h2>
                         <div class="content">
                             <ul class="list-unstyled">
-                                <li><a href="#" onclick="scrollToSection('recent')"><i class="fas fa-arrow-up"></i> Recent (2021-2024)</a></li>
-                                <li><a href="#" onclick="scrollToSection('mid-career')"><i class="fas fa-arrow-up"></i> Mid-Career (2017-2019)</a></li>
-                                <li><a href="#" onclick="scrollToSection('professional')"><i class="fas fa-arrow-up"></i> Professional Dev (2014-2017)</a></li>
-                                <li><a href="#" onclick="scrollToSection('early-career')"><i class="fas fa-arrow-up"></i> Early Career (2009-2013)</a></li>
+                                <li><a href="#recent"><i class="fas fa-arrow-up"></i> Recent (2021-2025)</a></li>
+                                <li><a href="#mid-career"><i class="fas fa-arrow-up"></i> Mid-Career (2017-2019)</a></li>
+                                <li><a href="#professional"><i class="fas fa-arrow-up"></i> Professional Dev (2014-2017)</a></li>
+                                <li><a href="#early-career"><i class="fas fa-arrow-up"></i> Early Career (2009-2013)</a></li>
                             </ul>
                             <hr>
                             <p><a href="/index.html" class="btn btn-outline-primary btn-sm"><i class="fas fa-home"></i> Back to Portfolio</a></p>
@@ -501,9 +489,9 @@
     </div><!--//sections-wrapper-->
 
     <!-- Scroll to top button -->
-    <button class="scroll-to-top" id="scrollToTop" title="Back to top">
+    <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">
         <i class="fas fa-chevron-up"></i>
-    </button>
+    </a>
 
     <!-- ******FOOTER****** -->
     <footer class="footer">
@@ -517,40 +505,8 @@
     <!-- Javascript -->
     <script defer src="/assets/plugins/popper.min.js"></script>
     <script defer src="/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
-    <script defer src="/assets/plugins/vanilla-rss/dist/rss.global.min.js"></script>
-    <script defer src="/assets/plugins/dark-mode-switch/dark-mode-switch.min.js"></script>
-    <!-- custom js - initializes RSS, GitHub Calendar, Skills and so on -->
+    <script defer src="/assets/plugins/dark-mode-switch/dark-mode-switch.js"></script>
     <script defer src="/assets/js/main.js"></script>
-    
-    <script>
-        function scrollToSection(section) {
-            // Simple smooth scroll to section
-            const element = document.querySelector('.testimonial-group');
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-        
-        // Scroll to top functionality
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        
-        // Show/hide button based on scroll position
-        window.addEventListener('scroll', function() {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.classList.add('visible');
-            } else {
-                scrollToTopBtn.classList.remove('visible');
-            }
-        });
-        
-        // Scroll to top when button is clicked
-        scrollToTopBtn.addEventListener('click', function() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    </script>
 </body>
 
 </html>
