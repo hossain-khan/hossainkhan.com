@@ -4,6 +4,8 @@
 # hossainkhan.com
 Static site for [hossainkhan.com](https://hossainkhan.com/)
 
+See [DESIGN.md](DESIGN.md) for the site’s visual direction and guidelines for its shared components.
+
 ## Site Theme Credits
 Xiaoying Riley at 3rd Wave Media (http://themes.3rdwavemedia.com/)
 
