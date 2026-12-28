@@ -145,6 +145,82 @@ window.addEventListener('DOMContentLoaded', function() {
         });
     }
     
+    // Keep the full project catalog readable when JavaScript is unavailable.
+    const portfolio = document.querySelector('.agentic-engineering-projects');
+    if (portfolio) {
+        const filters = portfolio.querySelector('.artifact-filters');
+        const buttons = filters.querySelectorAll('button');
+        const projects = Array.from(portfolio.querySelectorAll('[data-categories]'));
+        const placeholder = portfolio.querySelector('.artifact-placeholder');
+        const status = portfolio.querySelector('.artifact-status');
+        const more = portfolio.querySelector('.artifact-more');
+        const twoColumns = window.matchMedia('(min-width: 768px)');
+        let filter = 'featured';
+        let expanded = false;
+
+        // Featured is the first two rows of the full collection, in document order.
+        function matchingProjects(key) {
+            if (key === 'featured' || key === 'all') return projects;
+            return projects.filter(project => project.dataset.categories.split(' ').includes(key));
+        }
+
+        function updateGrid() {
+            const matches = matchingProjects(filter);
+            const limit = twoColumns.matches ? 4 : 2;
+            if (matches.length <= limit) expanded = false;
+            const visible = expanded ? matches : matches.slice(0, limit);
+            projects.forEach(project => {
+                project.hidden = !visible.includes(project);
+            });
+            buttons.forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+            });
+            placeholder.hidden = filter !== 'all';
+            more.hidden = matches.length <= limit;
+            more.setAttribute('aria-expanded', String(expanded));
+            more.textContent = expanded ? 'Show fewer' : `Explore all ${matches.length} projects`;
+            status.textContent = `Showing ${visible.length} of ${matches.length} projects.`;
+        }
+
+        buttons.forEach(button => {
+            const key = button.dataset.filter;
+            if (key !== 'featured') {
+                const count = document.createElement('span');
+                count.className = 'artifact-count';
+                count.textContent = matchingProjects(key).length;
+                button.appendChild(count);
+            }
+            button.addEventListener('click', () => {
+                filter = key;
+                expanded = key === 'all';
+                updateGrid();
+            });
+        });
+
+        more.addEventListener('click', () => {
+            const firstNew = matchingProjects(filter).find(project => project.hidden);
+            expanded = !expanded;
+            if (filter === 'featured' || filter === 'all') {
+                filter = expanded ? 'all' : 'featured';
+            }
+            updateGrid();
+
+            // Keep the reading position when the control moves below the new rows.
+            if (expanded) {
+                const title = firstNew.querySelector('.artifact-title');
+                title.tabIndex = -1;
+                title.focus({ preventScroll: true });
+                firstNew.scrollIntoView({ block: 'nearest', behavior: scrollBehavior });
+            } else {
+                filters.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+                portfolio.scrollIntoView({ block: 'start', behavior: 'instant' });
+            }
+        });
+        twoColumns.addEventListener('change', updateGrid);
+        updateGrid();
+        filters.hidden = false;
+    }
+
     // Horizontal scroll controls for Projects Banner Strip
     const strip = document.getElementById('projectsBannerStrip');
     const scrollLeftBtn = document.getElementById('projectsScrollLeft');

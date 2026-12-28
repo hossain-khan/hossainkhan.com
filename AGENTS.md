@@ -140,10 +140,12 @@ Runs on: `push` (any branch)
 When adding a new project to the **Agentic Engineering Projects** section, update up to three files:
 
 ### 1. `index.html` (Required)
-Add a new `.artifact-card` inside `<section class="agentic-engineering-projects section" id="vibe-artifacts">` → `<div class="artifacts-container">`, **immediately before** the `<!-- Placeholder for future projects (always keep as last item) -->` card.
+Add a new non-featured `.artifact-card` inside `<section class="agentic-engineering-projects section" id="vibe-artifacts">` → `.artifacts-container`, **immediately before** the `<!-- Placeholder for future projects (always keep as last item) -->` card.
 
 - Keep the existing `#vibe-artifacts` anchor so published links continue to work. Use **Agentic Builds** for the navigation label.
 - Increment the comment number (`<!-- Project Card N: Project Name -->`).
+- Set `data-categories` to one or more space-separated filters. Use `mobile`, `web`, `cloud`, `tools`, or `eink` (e-ink and integrations). Each project appears once in the HTML.
+- The first four projects are featured on desktop and the first two on mobile. Keep them at the start of the grid and include a concrete engineering detail in `.artifact-detail`. Filter counts are calculated automatically.
 - Use a FontAwesome icon (`<i class="fas fa-..."></i>`) or a `30x30` icon `<img>` in `.artifact-thumbnail`.
 - Keep `.artifact-description` concise (1–2 sentences).
 - Include 2–4 `<span class="tech-tag">` badges in `.artifact-tech`.
@@ -151,23 +153,27 @@ Add a new `.artifact-card` inside `<section class="agentic-engineering-projects 
 
 ```html
 <!-- Project Card N: Project Name -->
-<div class="artifact-card">
-    <div class="artifact-thumbnail">
-        <i class="fas fa-laptop-code"></i>
-    </div>
-    <div class="artifact-info">
-        <h4 class="artifact-title">Project Name</h4>
-        <p class="artifact-description">Concise 1–2 sentence description of the project.</p>
-        <div class="artifact-tech">
-            <span class="tech-tag">Tech 1</span>
-            <span class="tech-tag">Tech 2</span>
-            <span class="tech-tag">Tech 3</span>
+<article class="artifact-card" data-categories="web">
+    <div class="d-flex align-items-center gap-3">
+        <div class="artifact-thumbnail" aria-hidden="true">
+            <i class="fas fa-laptop-code"></i>
         </div>
-        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="artifact-link">
-            <i class="fas fa-external-link-alt"></i> Learn More
+        <div>
+            <span class="artifact-type">Web app</span>
+            <h3 class="artifact-title">Project Name</h3>
+        </div>
+    </div>
+    <p class="artifact-description">Concise 1–2 sentence description of the project.</p>
+    <div class="artifact-tech">
+        <span class="tech-tag">Tech 1</span>
+        <span class="tech-tag">Tech 2</span>
+    </div>
+    <div class="artifact-links">
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="artifact-link" aria-label="Live app for Project Name">
+            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live app
         </a>
     </div>
-</div>
+</article>
 ```
 
 ### 2. `resume.json` (Recommended for major/published projects)
