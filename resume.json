@@ -6,7 +6,7 @@
     "image": "https://hossainkhan.com/assets/images/profile_cartoon.png",
     "email": "hello@hossain.dev",
     "url": "https://hossainkhan.com",
-    "summary": "Senior Software Engineer with 15+ years of experience, passionate about crafting intuitive interfaces that connect people through technology. Currently at Slack, enhancing the Android app with a focus on Slack's platform improvements like BlockKit, Workflows, Slack Apps, and more. Career began as a web developer and has since evolved into mobile technologies, where I thrive on tackling challenging projects. Recently investing heavily in learning AI tools and development workflows, exploring platforms like Claude Code, Gemini CLI, Cursor, GitHub Copilot, and GitHub Spark.",
+    "summary": "Senior Software Engineer with 15+ years of experience, passionate about crafting intuitive interfaces that connect people through technology. Currently at Slack, enhancing the Android app with a focus on Slack's platform improvements like BlockKit, Workflows, Slack Apps, and more. Career began as a web developer and has since evolved into mobile technologies, where I thrive on tackling challenging projects. Recently investing heavily in learning AI tools and development workflows, exploring platforms like Claude Code, Antigravity, OpenCode, Cursor, GitHub Copilot, and GitHub Spark.",
     "location": {
       "city": "Toronto",
       "region": "Ontario",
@@ -249,7 +249,8 @@
         "Cursor AI",
         "GitHub Copilot",
         "Claude Code",
-        "Gemini CLI",
+        "Antigravity",
+        "OpenCode",
         "GitHub Spark",
         "AI-Assisted Development"
       ]
