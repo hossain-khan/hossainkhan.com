@@ -6,7 +6,7 @@
     "image": "https://hossainkhan.com/assets/images/profile_cartoon.png",
     "email": "hello@hossain.dev",
     "url": "https://hossainkhan.com",
-    "summary": "Senior Software Engineer with 15+ years of experience, passionate about crafting intuitive interfaces that connect people through technology. Currently at Slack, enhancing the Android app with a focus on Slack's platform improvements like BlockKit, Workflows, Slack Apps, and more. Career began as a web developer and has since evolved into mobile technologies, where I thrive on tackling challenging projects. Recently investing heavily in learning AI tools and development workflows, exploring platforms like Claude Code, Antigravity, OpenCode, Cursor, GitHub Copilot, and GitHub Spark.",
+    "summary": "Senior Software Engineer with 15+ years of experience, passionate about crafting intuitive interfaces that connect people through technology. Currently on Slack's Ecosystem team, enhancing the Android app with a focus on Block Kit, workflows, Slack apps, and AI agents. Career began as a web developer and has since evolved into mobile technologies, where I thrive on tackling challenging projects. Recently investing heavily in learning AI tools and development workflows, exploring platforms like Claude Code, Antigravity, OpenCode, Cursor, GitHub Copilot, and GitHub Spark.",
     "location": {
       "city": "Toronto",
       "region": "Ontario",
@@ -48,7 +48,7 @@
       "startDate": "2021",
       "summary": "Joined Slack's Platform Team to help make working life simpler, more pleasant, and more productive for millions of users worldwide. Led multiple high-impact initiatives spanning infrastructure tooling, architectural modernization, and feature delivery while maintaining a strong focus on code quality and developer experience. Working with the Slack Platform Team serving over 1 million developers and 750,000+ apps used daily by millions.",
       "highlights": [
-        "Block Kit Playground: Built comprehensive testing and visualization tool for all BlockKit components, benefiting entire organization across all pillars and accelerating modernization efforts through rapid prototyping and debugging capabilities",
+        "Block Kit Playground: Built comprehensive testing and visualization tool for all Block Kit components, benefiting entire organization across all pillars and accelerating modernization efforts through rapid prototyping and debugging capabilities",
         "Android Docsite Initiative: Led org-wide documentation portal launch with automated PR approval workflow, saving engineering time across 100+ Android engineers",
         "Block Kit Modernization Leadership: Spearheaded multi-quarter initiative to modernize UI toolkit architecture, transitioning from Android Views to Jetpack Compose. Exceeded Q4 goals and drove architectural improvements impacting developer productivity organization-wide",
         "Code Health Champion: Ranked #1 on Q3 2024 leaderboard for improving Android org health score through systematic removal of technical debt and stale feature flags",
@@ -899,6 +899,6 @@
   "meta": {
     "canonical": "https://hossainkhan.com/resume.json",
     "version": "v2.0.0",
-    "lastModified": "2025-12-01T16:22:00Z"
+    "lastModified": "2027-01-02T06:32:55Z"
   }
 }

@@ -1,6 +1,6 @@
 # Hossain Khan - Engineering Portfolio
 
-> Personal portfolio website of Hossain Khan, a Senior Software Engineer based in Toronto, Ontario, Canada with 15+ years of experience in Android development, mobile technologies, and AI-assisted coding. Currently working at Slack on platform improvements including BlockKit, Workflows, and Slack Apps.
+> Personal portfolio website of Hossain Khan, a Senior Software Engineer based in Toronto, Ontario, Canada with 15+ years of experience in Android development, Kotlin, and agentic engineering. Currently on Slack's Ecosystem team working on apps, workflows, AI agents, and Block Kit on Android.
 
 ## Pages
 
@@ -11,11 +11,11 @@
 ## Key Projects
 
 - [Workbook: E-Ink & Print PDF](https://play.google.com/store/apps/details?id=dev.hossain.workbook): 100% offline Android utility for e-ink tablets and large screens generating K–3 vector PDF practice workbooks
-- [CodeMateX](https://play.google.com/store/apps/details?id=dev.hossain.codematex&pcampaignid=web_share): On-device AI coding tutor app for Android using LiteRT-LM and Gemma models
+- [CodeMateX](https://play.google.com/store/apps/details?id=dev.hossain.codematex&pcampaignid=web_share): Offline-first, on-device AI coding tutor for Android with 600+ lessons using LiteRT-LM (Gemma, Qwen Coder, Phi-4 Mini)
 - [Snippet](https://play.google.com/store/apps/details?id=dev.hossain.codesnippet&pcampaignid=web_share): Personal code notebook and compose-highlight showcase for Android
 - [Kids Math Pup Tutor](https://play.google.com/store/apps/details?id=dev.hossain.mathtutor&pcampaignid=web_share): Android app for kids math learning
 - [Android Device Catalog](https://play.google.com/store/apps/details?id=dev.hossain.devicecatalog&pcampaignid=web_share): Comprehensive Android device specifications catalog (Web & Android app)
-- [TRMNL Android Buddy](https://github.com/hossain-khan/trmnl-android-buddy): Android companion app for TRMNL e-ink displays
+- [TRMNL Android Buddy](https://play.google.com/store/apps/details?id=ink.trmnl.android.buddy&pcampaignid=web_share): Android companion app for TRMNL e-ink displays
 - [Android TRMNL Display Mirror](https://github.com/usetrmnl/trmnl-android): Display TRMNL content on Android devices
 - [Weather Alert](https://github.com/hossain-khan/android-weather-alert): Android weather alert application
 - [Remote Notify](https://github.com/hossain-khan/android-remote-notify): Android device monitor for remote notifications
